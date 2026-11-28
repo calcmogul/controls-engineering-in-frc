@@ -29,6 +29,7 @@ brew install \
 #  * mfirstuc (used by glossaries package)
 #  * needspace (used by zref package)
 #  * placeins (used by subcaption package)
+#  * tikzmark (for TikZ library tikzmark)
 #  * titlesec (for titletoc package)
 #  * tracklang (used by glossaries package)
 #  * type1cm (for type1cm.sty)
@@ -53,6 +54,7 @@ sudo /Library/TeX/texbin/tlmgr install \
   mfirstuc \
   needspace \
   placeins \
+  tikzmark \
   titlesec \
   tracklang \
   type1cm \

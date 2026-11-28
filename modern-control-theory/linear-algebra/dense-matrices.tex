@@ -5,23 +5,48 @@ A dense matrix is filled with mostly nonzeroes. Algorithms designed for dense
 matrices can use Single Instruction, Multiple Data (SIMD) instructions to
 perform parts of a computation in parallel.
 
-\subsection{Solving dense linear systems}
+\subsection{Storage}
+\index{matrices!fixed-size}
+\index{matrices!storage order}
 
-Solving linear systems with a decomposition followed by a triangular solve is
-more efficient and numerically stable than explicitly forming the inverse of the
-system matrix. Which decomposition to use depends on the system's properties.
-In general, use:
+Dense matrices store every element contiguously in either \textit{row-major}
+order (each row's elements are adjacent) or \textit{column-major} order (each
+column's elements are adjacent). NumPy uses row-major order by default, while
+Eigen and LAPACK use column-major order. Looping over elements in storage order
+is much faster since it accesses memory contiguously. If a matrix's raw data is
+passed between libraries with different storage orders, it's either interpreted
+as its transpose or must be copied.
+
+If a matrix's dimensions are known at compile time, use a fixed-size matrix type
+(e.g., \texttt{Eigen::Matrix<double, 2, 2>} in C++). Fixed-size matrices avoid
+heap allocation, let the compiler fully unroll loops over small matrices, and
+let the compiler use SIMD instructions on matrices too small for dynamic-size
+code to vectorize efficiently.
+
+\subsection{Computational cost}
+\index{matrices!computational cost}
+
+An $n \times n$ dense matrix takes $O(n^2)$ memory, matrix-vector products take
+$O(n^2)$ operations, and matrix-matrix products or factorization take $O(n^3)$
+operations.
+
+Matrix multiplication is associative, but multiplications should be performed in
+the order that keeps intermediate results small. For $n \times n$ matrices
+$\mat{A}$ and $\mat{B}$ and a column vector $\mat{x}$, $(\mat{A}\mat{B})\mat{x}$
+takes $O(n^3)$ operations because it computes a matrix-matrix product, but
+$\mat{A}(\mat{B}\mat{x})$ only takes $O(n^2)$ operations because it computes
+only matrix-vector products.
+
+\subsection{Exploiting structure}
+\index{matrices!exploiting structure}
+
+Dense matrices often have structure that can be exploited to make operations
+cheaper.
 \begin{itemize}
-  \item LLT for symmetric positive definite systems
-  \item LDLT for symmetric positive semidefinite systems
-  \item LU for square invertible systems
-  \item QR for least-squares solving
+  \item Multiplying by a diagonal matrix only scales the other matrix's rows or
+    columns, which takes $O(n^2)$ operations instead of $O(n^3)$.
+  \item Solving a triangular system takes $O(n^2)$ operations instead of a full
+    factorization's $O(n^3)$.
+  \item Symmetric matrices only need one triangle computed and stored, which
+    also keeps them exactly symmetric despite rounding error.
 \end{itemize}
-
-See
-\url{https://libeigen.gitlab.io/eigen/docs-nightly/group__TutorialLinearAlgebra.html}
-for more specific guidance.
-
-\textit{Pivoting} is the act of permuting rows and columns during the solve.
-Column pivoting and full pivoting (permuting rows \textit{and} columns) improve
-numerical stability at the cost of performance.

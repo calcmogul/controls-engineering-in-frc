@@ -2,82 +2,141 @@
 \index{matrices!sparse}
 
 A sparse matrix is filled with mostly zeroes. Algorithms designed for sparse
-matrices can avoid work by skipping operations on zeroes.
+matrices can avoid work by skipping operations on zeroes. However, keeping track
+of which elements are nonzero costs extra memory and indirection, so skipping
+zeroes only pays off for large matrices. Small matrices should use dense storage
+even if many of their elements are zero (e.g., most state-space matrices in FRC,
+which have few states and inputs).
 
 \subsection{Storage}
+\index{matrices!sparse storage formats}
 
 Sparse matrices save space and compute by only storing and operating on the
 nonzero elements of the matrix. There are several possible storage
-schemes\footnote{\url{https://en.wikipedia.org/wiki/Sparse_matrix\#Storage}},
-but Compressed Sparse Column format is popular.
+schemes\footnote{\url{https://en.wikipedia.org/wiki/Sparse_matrix\#Storage}}
+(see table \ref{tab:sparse_storage_formats}). Matrices are typically assembled
+in coordinate (COO) format, then converted to compressed sparse row (CSR) or
+compressed sparse column (CSC) format for computation.
+\begin{booktable}
+  \begin{tabular}{|lll|}
+    \hline
+    \rowcolor{headingbg}
+    \textbf{Format} & \textbf{Stores} & \textbf{Use} \\
+    \hline
+    COO & (Row, column, value) triplets & Assembly \\
+    CSR & Rows contiguously & Matrix-vector products \\
+    CSC & Columns contiguously & Direct solvers \\
+    \hline
+  \end{tabular}
+  \caption{Sparse storage formats}
+  \label{tab:sparse_storage_formats}
+\end{booktable}
 
 \subsection{Sparsity pattern}
+\label{subsec:sparsity_pattern}
+\index{matrices!block structure}
+\index{matrices!coupling}
+\index{matrices!sparsity pattern!irregular}
+\index{matrices!sparsity pattern!regular}
 \index{matrices!sparsity pattern}
 
-The \textit{sparsity pattern} of a matrix is its pattern of structural nonzero
-elements, which represents input-output coupling. An element is
-\textit{structurally nonzero} if coupling exists (i.e., it \textit{can} be
-nonzero), and it's \textit{structurally zero} otherwise.
+In the system $\mat{A}\mat{x} = \mat{b}$, element $(i, j)$ of $\mat{A}$ is
+\textit{structurally nonzero} if equation $i$ contains $x_j$ (i.e., it
+\textit{can} be nonzero), and it's \textit{structurally zero} otherwise. The
+\textit{sparsity pattern} of a matrix is its pattern of structurally nonzero
+elements. Variables $x_i$ and $x_j$ are \textit{coupled} if element $(i, j)$ or
+$(j, i)$ is structurally nonzero.
 
-\textit{Banded sparsity} is common in trajectory optimization problems.
+For example, the following system and its sparsity pattern show that $x_1$ and
+$x_2$ are coupled through equations 1 and 2, and $x_2$ and $x_3$ are coupled
+through equations 2 and 3. Neither equation 1 nor equation 3 couples $x_1$ and
+$x_3$, so elements $(1, 3)$ and $(3, 1)$ are structurally zero.
 \begin{equation*}
+  \begin{alignedat}{3}
+    2x_1 & {}+{} &  x_2 &       &      & = b_1 \\
+     x_1 & {}+{} & 3x_2 & {}+{} &  x_3 & = b_2 \\
+         &       &  x_2 & {}+{} & 4x_3 & = b_3
+  \end{alignedat}
+  \qquad
   \begin{bmatrix}
-    \times & \times & \cdot & \cdot & \cdot & \cdot \\
-    \times & \times & \cdot & \cdot & \cdot & \cdot \\
-    \cdot & \cdot & \times & \times & \cdot & \cdot \\
-    \cdot & \cdot & \times & \times & \cdot & \cdot \\
-    \cdot & \cdot & \cdot & \cdot & \times & \times \\
-    \cdot & \cdot & \cdot & \cdot & \times & \times
+    \times & \times & \cdot \\
+    \times & \times & \times \\
+    \cdot & \times & \times
   \end{bmatrix}
 \end{equation*}
 
-\textit{Blocked sparsity} is common in finite element analysis problems.
+Sparsity patterns can be regular or irregular. In a \textit{regular} sparsity
+pattern, each variable is coupled to variables at the same index offsets, so the
+nonzeros form a simple shape like a band. In an \textit{irregular} sparsity
+pattern, each variable can be coupled to any number of variables at unrelated
+indices.
+
+Sparsity patterns can also have \textit{block structure}. If variables come in
+groups that are all coupled to each other (e.g., a timestep's states or a mesh
+node's degrees of freedom), the nonzeros come in dense blocks. Block structure
+is independent of block placement.
+
+Trajectory optimization problems have regular, banded sparsity. Each timestep's
+variables are only coupled to adjacent timesteps', so the nonzeros stay near the
+diagonal.
 \begin{equation*}
   \begin{bmatrix}
-    \times & \times & \cdot & \cdot & \times & \times \\
-    \times & \times & \cdot & \cdot & \times & \times \\
-    \cdot & \cdot & \cdot & \cdot & \cdot & \cdot \\
-    \cdot & \cdot & \cdot & \cdot & \cdot & \cdot \\
-    \times & \times & \cdot & \cdot & \cdot & \cdot \\
-    \times & \times & \cdot & \cdot & \cdot & \cdot
+    \times & \times & \times & \times & \cdot & \cdot & \cdot & \cdot \\
+    \times & \times & \times & \times & \cdot & \cdot & \cdot & \cdot \\
+    \times & \times & \times & \times & \times & \times & \cdot & \cdot \\
+    \times & \times & \times & \times & \times & \times & \cdot & \cdot \\
+    \cdot & \cdot & \times & \times & \times & \times & \times & \times \\
+    \cdot & \cdot & \times & \times & \times & \times & \times & \times \\
+    \cdot & \cdot & \cdot & \cdot & \times & \times & \times & \times \\
+    \cdot & \cdot & \cdot & \cdot & \times & \times & \times & \times
   \end{bmatrix}
 \end{equation*}
 
-When solving these two kinds of problems via iterative algorithms, the contents
-of the matrix often change but the sparsity pattern is fixed, even if an element
-happened to be zero for the current iteration.
+Finite element analysis problems on unstructured meshes have irregular
+sparsity. Each pair of mesh nodes with a common element forms a pair of
+off-diagonal blocks. Connected nodes can be numbered far apart, so these blocks
+are at unrelated indices.
+\begin{equation*}
+  \begin{bmatrix}
+    \times & \times & \cdot & \cdot & \times & \times & \times & \times \\
+    \times & \times & \cdot & \cdot & \times & \times & \times & \times \\
+    \cdot & \cdot & \times & \times & \cdot & \cdot & \times & \times \\
+    \cdot & \cdot & \times & \times & \cdot & \cdot & \times & \times \\
+    \times & \times & \cdot & \cdot & \times & \times & \cdot & \cdot \\
+    \times & \times & \cdot & \cdot & \times & \times & \cdot & \cdot \\
+    \times & \times & \times & \times & \cdot & \cdot & \times & \times \\
+    \times & \times & \times & \times & \cdot & \cdot & \times & \times
+  \end{bmatrix}
+\end{equation*}
+
+When solving these two kinds of problems via iterative algorithms like Newton's
+method, the contents of the matrix often change but the sparsity pattern is
+fixed, even if an element happened to be zero for the current iteration.
 \begin{remark}
   It can be beneficial for performance to keep nonstructural zeroes in the
-  matrix storage if it maintains the same sparsity pattern between iterations.
+  matrix storage if it maintains the same sparsity pattern between iterations
+  (e.g., the diagonal of an unregularized matrix).
 \end{remark}
 
-\subsection{Solving sparse linear systems}
+\subsection{Computational cost}
+\index{matrices!computational cost}
 
-Solving linear systems with a decomposition followed by a triangular solve is
-more efficient and numerically stable than explicitly forming the inverse of the
-system matrix. Which decomposition to use depends on the system's properties.
-In general, use:
-\begin{itemize}
-  \item LLT for symmetric positive definite systems
-  \item simplicial LDLT for symmetric positive semidefinite systems with a
-    banded sparsity pattern
-  \item supernodal LDLT for symmetric positive semidefinite systems with a
-    blocked sparsity pattern
-  \item LU for square invertible systems
-  \item QR for least-squares solving
-\end{itemize}
+Sparse matrix costs scale with the number of nonzero elements instead of the
+matrix's dimensions. An $n \times n$ sparse matrix with $k$ nonzero elements
+takes $O(n + k)$ memory, and matrix-vector products take $O(n + k)$ operations.
+However, each nonzero element is more expensive than a dense element due to
+indexing and irregular memory access.
 
-See
-\url{https://libeigen.gitlab.io/eigen/docs-nightly/group__TopicSparseSystems.html}
-for more specific guidance.
+Factorization cost depends on the sparsity pattern and fill-in, which
+``\nameref{subsubsec:sparse_solvers}" in subsection
+\ref{subsubsec:sparse_solvers} covers. For example, factorizing an
+$n \times n$ banded matrix with bandwidth $b$ takes $O(nb^2)$ operations because
+fill-in stays within the band. Matrices from 2D and 3D meshes fill in more, so
+their factorizations take roughly $O(n^{1.5})$ and $O(n^2)$ operations
+respectively, even with nested dissection ordering.
 
-\textit{Pivoting} is the act of permuting rows and columns during the solve.
-Factorizing a sparse matrix can result in \textit{fill-in}, where the
-factorization has more nonzeros than the original matrix. For sparse matrices,
-we typically want a fill-in reducing permutation.
-
-Sparse system solvers typically have two steps: a symbolic factorization that
-determines the sparsity pattern and finds a fill-in reducing permutation, and a
-numerical factorization step that operates on the specific matrix. Keeping the
-sparsity pattern the same between solves allows reusing the result of the first
-step.
+Products of sparse matrices can be much denser than either factor. For example,
+$\mat{A}\T\mat{A}$ has a nonzero element wherever two columns of $\mat{A}$
+share a nonzero row. Avoid forming such products when matrix-vector products
+will do (e.g., compute $\mat{A}\T(\mat{A}\mat{x})$ instead of
+$(\mat{A}\T\mat{A})\mat{x}$).

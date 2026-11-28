@@ -1,0 +1,587 @@
+\section{Solving linear systems}
+\index{linear system solvers}
+
+Linear system solvers are either \textit{direct} or \textit{iterative}. Direct
+solvers factorize the system matrix, then solve the factored system exactly (up
+to rounding error). Iterative solvers refine an initial guess until it's
+accurate enough. Direct solvers are the right default for the systems in this
+book, and iterative solvers are for systems too large to factorize.
+
+\subsection{Direct solvers}
+\index{linear system solvers!direct}
+\index{linear system solvers!factorization reuse}
+
+Direct solvers are based on \textit{elimination}, which they record as a
+factorization of the system matrix. Factorizing an $n \times n$ matrix takes
+$O(n^3)$ operations, but solving with the factors only takes $O(n^2)$. If the
+system matrix stays the same across several solves, factor it once and reuse the
+factorization for each right-hand side. If all the right-hand sides are known at
+once, make them the columns of $\mat{B}$ and solve $\mat{A}\mat{X} = \mat{B}$
+in one call. Factorizing is also more efficient and numerically stable than
+explicitly forming the inverse of the system matrix.
+
+\subsubsection{LU factorization}
+\index{linear system solvers!elimination}
+\index{matrix factorizations!LU}
+
+Eliminating a variable means solving one equation for that variable, then
+substituting the result into the other equations that contain it. For example,
+consider the following system.
+\begin{align*}
+  2x_1 + x_2 + x_3 &= 4 \\
+  4x_1 + 3x_2 + 3x_3 &= 10 \\
+  8x_1 + 7x_2 + 9x_3 &= 24
+\end{align*}
+
+Solving the first equation for $x_1$ and substituting it into the other two
+equations is equivalent to subtracting $2$ times the first equation from the
+second and $4$ times the first equation from the third.
+\begin{align*}
+  2x_1 + x_2 + x_3 &= 4 \\
+  x_2 + x_3 &= 2 \\
+  3x_2 + 5x_3 &= 8
+\end{align*}
+
+Eliminating $x_2$ from the third equation the same way (subtracting $3$ times
+the second equation) leaves $2x_3 = 2$. Solving the equations from the bottom
+up gives $x_3 = 1$, $x_2 = 1$, and $x_1 = 1$.
+
+The multipliers ($2$, $4$, and $3$) form a lower triangular matrix $\mat{L}$
+with ones on its diagonal, and the remaining upper triangular system forms
+$\mat{U}$, so $\mat{A} = \mat{L}\mat{U}$. This is the \textit{LU factorization}
+of $\mat{A}$.
+\begin{equation*}
+  \underbrace{
+    \begin{bmatrix}
+      2 & 1 & 1 \\
+      4 & 3 & 3 \\
+      8 & 7 & 9
+    \end{bmatrix}
+  }_{\mat{A}}
+  =
+  \underbrace{
+    \begin{bmatrix}
+      1 & 0 & 0 \\
+      2 & 1 & 0 \\
+      4 & 3 & 1
+    \end{bmatrix}
+  }_{\mat{L}}
+  \underbrace{
+    \begin{bmatrix}
+      2 & 1 & 1 \\
+      0 & 1 & 1 \\
+      0 & 0 & 2
+    \end{bmatrix}
+  }_{\mat{U}}
+\end{equation*}
+
+Solving $\mat{A}\mat{x} = \mat{b}$ then takes two triangular solves: solve
+$\mat{L}\mat{y} = \mat{b}$ from the top down, then solve
+$\mat{U}\mat{x} = \mat{y}$ from the bottom up.
+
+\subsubsection{LDLT and LLT factorizations}
+\index{matrix factorizations!LDLT}
+\index{matrix factorizations!LLT}
+
+If $\mat{A}$ is symmetric, each row of $\mat{U}$ is the corresponding column of
+$\mat{L}$ scaled by the diagonal element of $\mat{U}$ in that row. Factoring
+those diagonal elements out into a diagonal matrix $\mat{D}$ gives
+$\mat{U} = \mat{D}\mat{L}\T$, so $\mat{A} = \mat{L}\mat{D}\mat{L}\T$. This is
+the \textit{LDLT factorization} of $\mat{A}$. It takes about half the work of LU
+because it only needs to compute $\mat{L}$ and $\mat{D}$.
+\begin{equation*}
+  \underbrace{
+    \begin{bmatrix}
+      4 & 2 \\
+      2 & 3
+    \end{bmatrix}
+  }_{\mat{A}}
+  =
+  \underbrace{
+    \begin{bmatrix}
+      1 & 0 \\
+      \frac{1}{2} & 1
+    \end{bmatrix}
+  }_{\mat{L}}
+  \underbrace{
+    \begin{bmatrix}
+      4 & 0 \\
+      0 & 2
+    \end{bmatrix}
+  }_{\mat{D}}
+  \underbrace{
+    \begin{bmatrix}
+      1 & \frac{1}{2} \\
+      0 & 1
+    \end{bmatrix}
+  }_{\mat{L}\T}
+\end{equation*}
+
+If every diagonal element of $\mat{D}$ is positive, splitting $\mat{D}$ into
+$\sqrt{\mat{D}}\sqrt{\mat{D}}$ gives
+\begin{equation*}
+  \mat{A} = (\mat{L}\sqrt{\mat{D}})(\mat{L}\sqrt{\mat{D}})\T
+\end{equation*}
+
+This is the \textit{LLT factorization} (also called the \textit{Cholesky
+factorization}). For symmetric positive definite matrices, LLT and LDLT take
+about the same work, and LLT's $\mat{L}$ is also useful as a matrix square root.
+LDLT avoids LLT's square roots, so it also works when some diagonal elements of
+$\mat{D}$ are negative, but it needs the pivoting described below to be
+numerically stable for those matrices.
+
+\subsubsection{Pivoting}
+\index{linear system solvers!pivoting}
+
+Each elimination step divides by the diagonal element of the current equation,
+called the \textit{pivot} ($2$, $1$, and $2$ above). Pivots are always on the
+diagonal, so using a different pivot means moving a different element onto the
+diagonal. If a pivot is zero, elimination fails. For example, the first
+equation of the following system can't be solved for $x_1$.
+\begin{align*}
+  x_2 &= 1 \\
+  x_1 + x_2 &= 2
+\end{align*}
+
+If the pivot is tiny instead of zero, the multipliers are huge, and rounding
+error in the resulting large numbers swamps the solution. For example, consider
+the following system with a tiny $\epsilon$ in place of the zero pivot.
+\begin{equation}
+  \begin{aligned}
+    \epsilon x_1 + x_2 &= 1 \\
+    x_1 + x_2 &= 2
+  \end{aligned}
+  \label{eq:tiny_pivot}
+\end{equation}
+
+Eliminating $x_1$ subtracts $1/\epsilon$ times the first equation from the
+second, which leaves $(1 - 1/\epsilon)x_2 = 2 - 1/\epsilon$. For small enough
+$\epsilon$, rounding makes both sides $-1/\epsilon$, so $x_2 = 1$, and solving
+the first equation gives $x_1 = 0$ instead of the correct $x_1 \approx 1$.
+
+\textit{Pivoting} fixes this by permuting rows and columns to put a larger
+element on the diagonal. \textit{Partial pivoting} swaps rows to put the largest
+remaining element of the current column on the diagonal, and
+\textit{full pivoting} also swaps columns. More pivoting is more numerically
+stable, but slower. Partial pivoting swaps the two rows of equation
+\eqref{eq:tiny_pivot}.
+\begin{align*}
+  x_1 + x_2 &= 2 \\
+  \epsilon x_1 + x_2 &= 1
+\end{align*}
+
+The pivot is now $1$, so eliminating $x_1$ subtracts $\epsilon$ times the first
+equation from the second instead of $1/\epsilon$ times.
+
+Symmetric positive definite matrices always have positive pivots, so they don't
+need pivoting. Symmetric indefinite matrices can have zero pivots, and their
+rows and columns must be pivoted in matching pairs to maintain symmetry.
+Swapping the first two rows and then the first two columns of a symmetric
+matrix works as follows.
+% Make room for the overlay arrow above the second matrix
+\vspace{1.5ex}
+\begin{equation*}
+  \begin{bmatrix}
+    \tikzmarknode{A11}{{\color{red}a}} & {\color{deepgreen}b} & c \\
+    \tikzmarknode{A21}{{\color{deepgreen}b}} & {\color{blue}d} & e \\
+    c & e & f
+  \end{bmatrix}
+  \xrightarrow{\text{swap rows}}
+  \begin{bmatrix}
+    \tikzmarknode{B11}{{\color{deepgreen}b}} &
+      \tikzmarknode{B12}{{\color{blue}d}} & e \\
+    {\color{red}a} & {\color{deepgreen}b} & c \\
+    c & e & f
+  \end{bmatrix}
+  \xrightarrow{\text{swap columns}}
+  \begin{bmatrix}
+    {\color{blue}d} & {\color{deepgreen}b} & e \\
+    {\color{deepgreen}b} & {\color{red}a} & c \\
+    e & c & f
+  \end{bmatrix}
+  \begin{tikzpicture}[remember picture, overlay, >=stealth]
+    % Rows 1 and 2 of the first matrix, outside its left bracket
+    \draw[<->] ($(A11.west) + (-9pt, 0)$)
+      to[bend right=80] ($(A11.west |- A21) + (-9pt, 0)$);
+    % Columns 1 and 2 of the second matrix, above its top row
+    \draw[<->] ($(B11.north) + (0, 5pt)$)
+      to[bend left=80] ($(B12 |- B11.north) + (0, 5pt)$);
+  \end{tikzpicture}
+\end{equation*}
+
+The diagonal elements ${\color{red}a}$ and ${\color{blue}d}$ trade places, but
+off-diagonal elements like ${\color{deepgreen}b}$ stay off the diagonal, so only
+a diagonal element can become the pivot. If every diagonal element is zero,
+like in the following matrix, no symmetric permutation gives a nonzero pivot.
+\begin{equation*}
+  \begin{bmatrix}
+    0 & 1 \\
+    1 & 0
+  \end{bmatrix}
+\end{equation*}
+
+Symmetric indefinite solvers handle this with $2 \times 2$ pivots, which
+eliminate two variables at once. The whole matrix above is one $2 \times 2$
+pivot. In general, $\mat{D}$ in the LDLT factorization then has a mix of
+$1 \times 1$ and $2 \times 2$ blocks on its diagonal.
+\begin{equation*}
+  \mat{D} =
+  \begin{bmatrix}
+    \times & \cdot & \cdot & \cdot \\
+    \cdot & \times & \times & \cdot \\
+    \cdot & \times & \times & \cdot \\
+    \cdot & \cdot & \cdot & \times
+  \end{bmatrix}
+\end{equation*}
+
+\subsubsection{Equilibration}
+\index{linear system solvers!equilibration}
+
+Pivoting compares magnitudes, so each row's scale affects the pivot choice.
+Consider equation \eqref{eq:tiny_pivot} with its first row multiplied by
+$1/\epsilon$.
+\begin{equation}
+  \begin{aligned}
+    x_1 + x_2/\epsilon &= 1/\epsilon \\
+    x_1 + x_2 &= 2
+  \end{aligned}
+  \label{eq:tiny_pivot_scaled}
+\end{equation}
+
+The scaling doesn't change the solution, but partial pivoting doesn't swap the
+equations because it now sees two equal pivot candidates. Elimination then
+leaves $(1 - 1/\epsilon)x_2 = 2 - 1/\epsilon$ and rounding gives $x_1 = 0$.
+
+\textit{Equilibrating} the system before factorizing it scales its rows and
+columns to similar magnitudes. This improves the system matrix's conditioning
+and, for factorizations that pivot, the pivot choices. Scaling a row scales its
+equation, including the right-hand side, and scaling a column scales its
+variable, so the solution must be unscaled afterward. For example, the largest
+element in the first row of equation \eqref{eq:tiny_pivot_scaled} is
+$1/\epsilon$ and the largest element in the second row is $1$, so equilibrating
+multiplies the first row by $\epsilon$ to match. That restores equation
+\eqref{eq:tiny_pivot}, so partial pivoting sees that $\epsilon$ is smaller than
+$1$ and swaps the rows.
+
+Which equilibration strategy to use depends on the system matrix (see table
+\ref{tab:equilibration}). Strategies for symmetric matrices apply the same
+scaling to rows and columns to maintain symmetry.
+\begin{booktable}
+  \begin{tabular}{|lll|}
+    \hline
+    \rowcolor{headingbg}
+    \textbf{System matrix} & \textbf{Strategy} & \textbf{Effect} \\
+    \hline
+    Square & Row scaling & Row maxima $\to 1$ \\
+    Symmetric positive definite & Jacobi scaling & Diagonal $\to 1$ \\
+    Symmetric indefinite & Ruiz equilibration & Row and column maxima $\to 1$ \\
+    Sparse, hard to pivot & MC64 & Large elements on diagonal \\
+    \hline
+  \end{tabular}
+  \caption{Equilibration strategy for each system matrix}
+  \label{tab:equilibration}
+\end{booktable}
+
+\subsubsection{Regularization}
+\index{linear system solvers!regularization}
+\index{matrices!inertia}
+\index{matrices!quasi-definite}
+
+If a system is singular or ill-conditioned and the problem can't be
+reformulated, \textit{regularization} makes it solvable by adding a small
+multiple $\delta$ of the identity matrix to the system matrix. For example, the
+least-squares system $\mat{A}\T\mat{A}\mat{x} = \mat{A}\T\mat{b}$ becomes
+\begin{equation*}
+  (\mat{A}\T\mat{A} + \delta\mat{I})\mat{x} = \mat{A}\T\mat{b}
+\end{equation*}
+
+Since $\mat{A}\T\mat{A}$ is positive semidefinite, adding $\delta\mat{I}$ with
+$\delta > 0$ makes it positive definite, so LLT can solve it. The tradeoff is a
+slightly biased solution, so $\delta$ should be small relative to the elements
+of $\mat{A}\T\mat{A}$.
+
+Constrained optimization solves symmetric indefinite systems with the following
+matrix, where $\mat{H}$ is the cost function's Hessian and $\mat{J}$ is the
+constraint Jacobian.
+\begin{equation*}
+  \begin{bmatrix}
+    \mat{H} & \mat{J}\T \\
+    \mat{J} & \mat{0}
+  \end{bmatrix}
+\end{equation*}
+
+The numbers of positive, negative, and zero eigenvalues of a matrix are its
+\textit{inertia}, and an LDLT factorization reveals it through the eigenvalues
+of $\mat{D}$'s diagonal blocks.\footnote{This is guaranteed by Sylvester's law
+of inertia.} Each $1 \times 1$ block's eigenvalue is the pivot itself. Common
+pivoting strategies (e.g., Bunch-Kaufman) only choose a $2 \times 2$ pivot when
+its determinant is negative, so each $2 \times 2$ block contributes one positive
+and one negative eigenvalue. Counting inertia then only requires the signs of
+the $1 \times 1$ pivots and the number of $2 \times 2$ blocks. For the solution
+to be a useful step, this matrix needs as many positive eigenvalues as variables
+and as many negative eigenvalues as constraints. If the inertia is wrong (e.g.,
+$\mat{H}$ is indefinite) or a pivot is near zero (e.g., the constraints are
+redundant), regularize the matrix.
+\begin{equation*}
+  \begin{bmatrix}
+    \mat{H} + \delta\mat{I} & \mat{J}\T \\
+    \mat{J} & -\gamma\mat{I}
+  \end{bmatrix}
+\end{equation*}
+
+Increasing $\delta$ adds positive curvature, and $\gamma$ makes up for
+redundant constraints. Both change the solution, so start them at zero and
+increase them only until the inertia is correct. Keep $\gamma$ especially small,
+since it distorts the constraints. The factorization still uses the pivoting
+described above.
+
+Some solvers instead keep $\delta$ and $\gamma$ positive at all times. If
+$\mat{H}$ is positive semidefinite, the upper-left block is then positive
+definite and the lower-right block is negative definite. Matrices like this are
+\textit{quasi-definite}, and they have a numerically stable LDLT factorization
+in any symmetric ordering as long as $\delta$ and $\gamma$ aren't too small.
+These solvers skip pivoting and pick a fill-in reducing ordering ahead of time,
+which keeps fill-in predictable.
+
+\subsubsection{Iterative refinement}
+\index{linear system solvers!iterative refinement}
+
+\textit{Iterative refinement} improves a solution's accuracy by solving for its
+error and correcting it. If $\mat{x}$ is an approximate solution of
+$\mat{A}\mat{x} = \mat{b}$, its residual is
+$\mat{r} = \mat{b} - \mat{A}\mat{x}$, and the error $\mat{e}$ that makes
+$\mat{x} + \mat{e}$ exact satisfies $\mat{A}\mat{e} = \mat{r}$. Snippet
+\ref{lst:iterative_refinement} repeatedly solves for $\mat{e}$ and adds it to
+$\mat{x}$. Each round reuses the existing factorization, so it only costs a
+matrix-vector product and a few triangular solves.
+\begin{floatingsnippet}
+  \begin{lstlisting}[style=customcpp]
+template <typename Solver>
+Eigen::VectorXd iterative_refinement(const Solver& solver,
+                                     const Eigen::MatrixXd& A,
+                                     const Eigen::VectorXd& b,
+                                     Eigen::VectorXd x) {
+  for (int i = 0; i < 3; ++i) {
+    x += solver.solve(b - A * x);
+  }
+  return x;
+}
+  \end{lstlisting}
+  \caption{Iterative refinement in C++}
+  \label{lst:iterative_refinement}
+\end{floatingsnippet}
+
+Computing the residual against the factorized system removes rounding error that
+the matrix's conditioning amplified, and computing the residual against the
+original system recovers most of the accuracy regularization gave up.
+
+\subsubsection{Choosing a factorization}
+\index{matrix factorizations!QR}
+
+Which factorization to use depends on the system's properties (see table
+\ref{tab:factorizations}).
+\begin{booktable}
+  \begin{tabular}{|lll|}
+    \hline
+    \rowcolor{headingbg}
+    \textbf{System type} & \textbf{Factorization} &
+      \textbf{Example application} \\
+    \hline
+    Symmetric positive definite & LLT & Kalman filtering \\
+    Symmetric positive semidefinite & LDLT &
+      \renewcommand{\arraystretch}{1}%
+      \begin{tabular}[t]{@{}l@{}}
+        Convex unconstrained \\
+        optimization
+      \end{tabular} \\
+    Quasi-definite & LDLT &
+      \renewcommand{\arraystretch}{1}%
+      \begin{tabular}[t]{@{}l@{}}
+        Regularized convex \\
+        constrained optimization
+      \end{tabular} \\
+    Symmetric indefinite & Pivoted LDLT &
+      \renewcommand{\arraystretch}{1}%
+      \begin{tabular}[t]{@{}l@{}}
+        Nonconvex or constrained \\
+        optimization
+      \end{tabular} \\
+    Square invertible & LU & Implicit integration \\
+    Overdetermined & QR & System identification \\
+    \hline
+  \end{tabular}
+  \caption{Factorization for each system type}
+  \label{tab:factorizations}
+\end{booktable}
+
+\subsubsection{Dense solvers}
+\index{linear system solvers!dense}
+\index{linear system solvers!rank-revealing}
+
+If the system matrix may be singular or nearly singular, factor it with a
+rank-revealing factorization like QR with column pivoting. If the rank is less
+than the number of variables, the system doesn't have a unique solution. This
+usually means the problem is ill-posed (e.g., redundant equations, unconstrained
+variables). If the problem can't be reformulated, use regularization
+instead.
+
+See
+\url{https://libeigen.gitlab.io/eigen/docs-nightly/group__TutorialLinearAlgebra.html}
+for more specific guidance on dense solvers.
+
+\subsubsection{Sparse solvers}
+\label{subsubsec:sparse_solvers}
+\index{linear system solvers!approximate minimum degree}
+\index{linear system solvers!fill-in}
+\index{linear system solvers!multifrontal}
+\index{linear system solvers!nested dissection}
+\index{linear system solvers!simplicial}
+\index{linear system solvers!sparse}
+\index{linear system solvers!supernodal}
+\index{linear system solvers!symbolic factorization}
+
+Factorizing a sparse matrix can result in \textit{fill-in}, where the
+factorization has more nonzeros than the original matrix. Fill-in comes from
+coupling between variables (see subsection \ref{subsec:sparsity_pattern}).
+Eliminating a variable substitutes its equation into the other equations that
+contain it, so all the variables that were coupled to the eliminated variable
+become coupled to each other.
+
+For example, consider a symmetric matrix $\mat{A}$ where the first variable is
+coupled to every other variable, but the other variables are only coupled to
+the first. Eliminating the first variable first couples all the other variables
+together, so the LLT factor $\mat{L}$ fills in completely (fill-in marked with
+$\otimes$).
+\begin{equation*}
+  \mat{A} =
+  \begin{bmatrix}
+    \times & \times & \times & \times & \times \\
+    \times & \times & \cdot & \cdot & \cdot \\
+    \times & \cdot & \times & \cdot & \cdot \\
+    \times & \cdot & \cdot & \times & \cdot \\
+    \times & \cdot & \cdot & \cdot & \times
+  \end{bmatrix}
+  \quad
+  \mat{L} =
+  \begin{bmatrix}
+    \times & \cdot & \cdot & \cdot & \cdot \\
+    \times & \times & \cdot & \cdot & \cdot \\
+    \times & \otimes & \times & \cdot & \cdot \\
+    \times & \otimes & \otimes & \times & \cdot \\
+    \times & \otimes & \otimes & \otimes & \times
+  \end{bmatrix}
+\end{equation*}
+
+If we reorder the matrix with a permutation matrix $\mat{P}$ so the first
+variable is eliminated last instead, there is no fill-in. Each of the other
+variables is only coupled to the last variable, so eliminating them doesn't
+couple any new pairs of variables.
+\begin{equation*}
+  \mat{P}\mat{A}\mat{P}\T =
+  \begin{bmatrix}
+    \times & \cdot & \cdot & \cdot & \times \\
+    \cdot & \times & \cdot & \cdot & \times \\
+    \cdot & \cdot & \times & \cdot & \times \\
+    \cdot & \cdot & \cdot & \times & \times \\
+    \times & \times & \times & \times & \times
+  \end{bmatrix}
+  \quad
+  \mat{L} =
+  \begin{bmatrix}
+    \times & \cdot & \cdot & \cdot & \cdot \\
+    \cdot & \times & \cdot & \cdot & \cdot \\
+    \cdot & \cdot & \times & \cdot & \cdot \\
+    \cdot & \cdot & \cdot & \times & \cdot \\
+    \times & \times & \times & \times & \times
+  \end{bmatrix}
+\end{equation*}
+
+Since the elimination order determines which variables get coupled, we
+typically want a fill-in reducing permutation. \textit{Approximate Minimum
+Degree} (AMD) ordering greedily eliminates the variable coupled to the fewest
+others, which works well for small or irregular problems. \textit{Nested
+dissection} ordering finds a small set of variables whose removal splits the
+rest into two uncoupled groups, orders each group recursively, then eliminates
+the separating variables last. It produces less fill-in than AMD for large
+meshes (e.g., FEA).
+
+Which solver to use for a given factorization depends on the structure of its
+factor, including fill-in (see table \ref{tab:sparse_solver_organization}).
+\begin{booktable}
+  \begin{tabular}{|lll|}
+    \hline
+    \rowcolor{headingbg}
+    \textbf{Factor structure} & \textbf{Solver} & \textbf{Works on} \\
+    \hline
+    Little fill-in & Simplicial & One column at a time \\
+    Dense blocks & Supernodal or multifrontal & Dense blocks of columns \\
+    \hline
+  \end{tabular}
+  \caption{Sparse solver for each factor structure}
+  \label{tab:sparse_solver_organization}
+\end{booktable}
+
+Sparse system solvers typically have two steps: a symbolic factorization step
+that finds a fill-in reducing permutation and determines the factor's sparsity
+pattern, and a numerical factorization step that operates on the specific
+matrix. Keeping the matrix's sparsity pattern the same between solves allows
+reusing the result of the first step.
+
+See
+\url{https://libeigen.gitlab.io/eigen/docs-nightly/group__TopicSparseSystems.html}
+for more specific guidance on sparse solvers.
+
+\subsection{Iterative solvers}
+\index{linear system solvers!conjugate gradient}
+\index{linear system solvers!iterative}
+\index{linear system solvers!preconditioners}
+
+Iterative solvers start from an initial guess and refine it with matrix-vector
+products until the residual $\mat{b} - \mat{A}\mat{x}$ is small enough. Since
+they never factorize the system matrix, they avoid fill-in and use little
+memory. This makes them the standard choice for systems too large to factorize
+(e.g., 3D finite element problems with millions of variables). However, they
+only return an approximate solution, and convergence speed depends on the system
+matrix's conditioning. A \textit{preconditioner} (e.g., an incomplete
+factorization) transforms the system into an equivalent one that converges
+faster.
+
+Which iterative solver to use depends on the system's properties (see table
+\ref{tab:iterative_solvers}).
+\begin{booktable}
+  \begin{tabular}{|ll|}
+    \hline
+    \rowcolor{headingbg}
+    \textbf{System type} & \textbf{Solver} \\
+    \hline
+    Symmetric positive definite & Conjugate gradient (CG) \\
+    Symmetric indefinite & MINRES \\
+    Square & GMRES or BiCGSTAB \\
+    Overdetermined & LSQR \\
+    \hline
+  \end{tabular}
+  \caption{Iterative solver for each system type}
+  \label{tab:iterative_solvers}
+\end{booktable}
+
+Which preconditioner to use depends on the system matrix's structure (see table
+\ref{tab:preconditioners}). A preconditioner is computed once before the solver
+starts, then applied once per iteration. Stronger preconditioners reduce the
+number of iterations but cost more to compute and apply. CG and MINRES also
+require a symmetric positive definite preconditioner.
+\begin{booktable}
+  \begin{tabular}{|ll|}
+    \hline
+    \rowcolor{headingbg}
+    \textbf{System matrix} & \textbf{Preconditioner} \\
+    \hline
+    Diagonally dominant or badly scaled & Jacobi (diagonal) \\
+    Block structure & Block Jacobi \\
+    Symmetric positive definite & Incomplete Cholesky \\
+    Square & Incomplete LU \\
+    Large discretized PDE & Algebraic multigrid \\
+    \hline
+  \end{tabular}
+  \caption{Preconditioner for each system matrix}
+  \label{tab:preconditioners}
+\end{booktable}
