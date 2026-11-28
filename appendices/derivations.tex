@@ -104,9 +104,10 @@ A Luenberger \gls{observer} is defined as
 where a superscript of minus denotes \textit{a priori} and plus denotes
 \textit{a posteriori} estimate. Combining equation \eqref{eq:luenberger1} and
 equation \eqref{eq:luenberger2} gives
-\begin{equation} \label{eq:luenberger}
+\begin{equation}
   \hat{\mat{x}}_{k+1}^+ = \mat{A}\hat{\mat{x}}_k^- + \mat{B}\mat{u}_k + \mat{L}
     (\mat{y}_k - \mat{C}\hat{\mat{x}}_k^-)
+  \label{eq:luenberger}
 \end{equation}
 
 The following is a Kalman filter that considers the current update step and the
