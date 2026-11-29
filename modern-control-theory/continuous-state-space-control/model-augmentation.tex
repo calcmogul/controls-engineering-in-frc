@@ -6,42 +6,42 @@ use the augmentation techniques discussed here in the section on integral
 control.
 
 Matrix augmentation is the process of appending rows or columns to a matrix. In
-state-space, there are several common types of augmentation used: \gls{plant}
+state-space, there are several common types of augmentation used: \gls{state}
 augmentation, controller augmentation, and \gls{observer} augmentation.
 
-\subsection{Plant augmentation}
-\index{model augmentation!of plant}
+\subsection{State augmentation}
+\index{model augmentation!of state}
 
-Plant augmentation is the process of adding a state to a model's state vector
+State augmentation is the process of adding a state to a model's state vector
 and adding a corresponding row to the $\mat{A}$ and $\mat{B}$ matrices.
 
 \subsection{Controller augmentation}
 \index{model augmentation!of controller}
 
 Controller augmentation is the process of adding a column to a controller's
-$\mat{K}$ matrix. This is often done in combination with \gls{plant}
+$\mat{K}$ matrix. This is often done in combination with \gls{state}
 augmentation to add controller dynamics relating to a newly added \gls{state}.
 
 \subsection{Observer augmentation}
 \index{model augmentation!of observer}
 
-Observer augmentation is closely related to \gls{plant} augmentation. In
+Observer augmentation is closely related to \gls{state} augmentation. In
 addition to adding entries to the \gls{observer} matrix
 $\mat{K}$,\footnote{Observers use a matrix $\mat{K}$ to steer the state estimate
 toward the true state in the same way controllers use a matrix $\mat{K}$ to
 steer the current state toward a desired state. We'll cover this in more detail
 in part \ref{part:estimation_and_localization}.} the \gls{observer} is using
-this augmented \gls{plant} for estimation purposes. This is better explained
+this augmented \gls{model} for estimation purposes. This is better explained
 with an example.
 
-By augmenting the \gls{plant} with a bias term with no dynamics (represented by
+By augmenting the \gls{state} with a bias term with no dynamics (represented by
 zeroes in its rows in $\mat{A}$ and $\mat{B}$), the \gls{observer} will attempt
 to estimate a value for this bias term that makes the \gls{model} best reflect
 the measurements taken of the real \gls{system}. Note that we're not collecting
 any data on this bias term directly; it's what's known as a hidden \gls{state}.
 Rather than our \glspl{input} and other \glspl{state} affecting it directly, the
 \gls{observer} determines a value for it based on what is most likely given the
-\gls{model} and current measurements. We just tell the \gls{plant} what kind of
+\gls{model} and current measurements. We just tell the \gls{model} what kind of
 dynamics the term has and the \gls{observer} will estimate it for us.
 
 \subsection{Output augmentation}

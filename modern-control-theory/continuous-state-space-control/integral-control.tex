@@ -7,8 +7,8 @@ have zero \gls{steady-state error}.
 
 We'll present two methods:
 \begin{enumerate}
-  \item Augment the \gls{plant}. For an arm, one would add an ``integral of
-    position" state.
+  \item Augment the \gls{state} vector. For an arm, one would add an ``integral
+    of position" state.
   \item Estimate the ``error" in the \gls{control input} (the difference between
     what was applied versus what was observed to happen) via the \gls{observer}
     and compensate for it. We'll call this ``input error estimation".
@@ -19,8 +19,8 @@ Integral control adds significant complexity, and steady-state error can often
 be avoided with a motion profile, a well-tuned feedforward, and proportional
 feedback (i.e., more deterministic options you should be using anyway).
 
-\subsection{Plant augmentation}
-\index{integral control!plant augmentation}
+\subsection{State augmentation}
+\index{integral control!state augmentation}
 
 \subsubsection{Caveats}
 
@@ -54,7 +54,7 @@ We want to augment the \gls{system} with an integral term that integrates the
   \dot{\mat{x}}_I &= \mat{e} = \mat{r} - \mat{C}\mat{x}
 \end{align*}
 
-The \gls{plant} is augmented as
+The \gls{model} is augmented as
 \begin{align*}
   \dot{\begin{bmatrix}
     \mat{x} \\
@@ -152,7 +152,7 @@ the rest of the \gls{state} the same way $\mat{B}$ does for $\mat{u}$.
 $\mat{B}_{error}$ is only a column of $\mat{B}$ if $u_{error}$ corresponds to an
 existing \gls{input} within $\mat{u}$.
 
-Given the above equation, we'll augment the \gls{plant} as
+Given the above equation, we'll augment the \gls{model} as
 \begin{align*}
   \dot{\begin{bmatrix}
     \mat{x} \\

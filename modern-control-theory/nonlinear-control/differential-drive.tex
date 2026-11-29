@@ -599,7 +599,7 @@ performance than the previous formulation.
 \subsubsection{Encoder position augmentation}
 
 Estimation of the global pose can be significantly improved if encoder position
-measurements are used instead of velocity measurements. By augmenting the plant
+measurements are used instead of velocity measurements. By augmenting the state
 with the line integral of each wheel's velocity over time, we can provide a
 mapping from model states to position measurements. We can augment the linear
 subspace of the model as follows.
@@ -667,10 +667,10 @@ of $\mat{y} = \begin{bsmallmatrix}\theta & v_l & v_r\end{bsmallmatrix}\T$.
 As per subsection \ref{subsec:input_error_estimation}, we will now augment the
 \gls{model} so $u_{error}$ states are added to the \glspl{control input}.
 
-The \gls{plant} and \gls{observer} augmentations should be performed before the
+The \gls{state} and \gls{observer} augmentations should be performed before the
 \gls{model} is \glslink{discretization}{discretized}. After the \gls{controller}
 gain is computed with the unaugmented discrete \gls{model}, the controller may
-be augmented. Therefore, the \gls{plant} and \gls{observer} augmentations assume
+be augmented. Therefore, the \gls{state} and \gls{observer} augmentations assume
 a continuous \gls{model} and the \gls{controller} augmentation assumes a
 discrete \gls{controller}.
 
