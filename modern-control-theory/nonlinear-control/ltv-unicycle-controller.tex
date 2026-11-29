@@ -14,8 +14,8 @@ equations.
 \end{align*}
 
 Here's the model as a vector function where
-$\mat{x} = \begin{bmatrix} x & y & \theta \end{bmatrix}\T$ and
-$\mat{u} = \begin{bmatrix} v & \omega \end{bmatrix}\T$.
+$\mat{x} = \begin{bsmallmatrix} x & y & \theta \end{bsmallmatrix}\T$ and
+$\mat{u} = \begin{bsmallmatrix} v & \omega \end{bsmallmatrix}\T$.
 \begin{equation}
   f(\mat{x}, \mat{u}) =
   \begin{bmatrix}
@@ -113,11 +113,11 @@ trajectory.
 
   Let the unicycle dynamics be
   $\dot{\mat{x}} = f(\mat{x}, \mat{u}) =
-  \begin{bmatrix}
+  \begin{bsmallmatrix}
     v\cos\theta &
     v\sin\theta &
     \omega
-  \end{bmatrix}\T$ where
+  \end{bsmallmatrix}\T$ where
   \begin{equation*}
     \mat{x} =
     \begin{bmatrix}

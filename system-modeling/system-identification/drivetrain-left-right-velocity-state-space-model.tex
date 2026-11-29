@@ -37,16 +37,16 @@ the model has the form
 Let $K_{v,lin}$ be the linear velocity gain, $K_{a,lin}$ be the linear
 acceleration gain, $K_{v,ang}$ be the angular velocity gain, and $K_{a,ang}$ be
 the angular acceleration gain. Let $\mat{u} =
-\begin{bmatrix}
+\begin{bsmallmatrix}
   K_{v,lin} v & K_{v,lin} v
-\end{bmatrix}\T$ be the input that makes both sides of the drivetrain move at a
-constant velocity $v$. Therefore, $\mat{x} =
-\begin{bmatrix}
+\end{bsmallmatrix}\T$ be the input that makes both sides of the drivetrain move
+at a constant velocity $v$. Therefore, $\mat{x} =
+\begin{bsmallmatrix}
   v & v
-\end{bmatrix}\T$ and $\dot{\mat{x}} =
-\begin{bmatrix}
+\end{bsmallmatrix}\T$ and $\dot{\mat{x}} =
+\begin{bsmallmatrix}
   0 & 0
-\end{bmatrix}\T$. Substitute these into the state-space model.
+\end{bsmallmatrix}\T$. Substitute these into the state-space model.
 \begin{align*}
   \begin{bmatrix}
     0 \\
@@ -122,16 +122,16 @@ constant velocity $v$. Therefore, $\mat{x} =
 \end{align*}
 
 Let $\mat{u} =
-\begin{bmatrix}
+\begin{bsmallmatrix}
   K_{v,lin} v + K_{a,lin} a & K_{v,lin} v + K_{a,lin} a
-\end{bmatrix}\T$ be the input that accelerates both sides of the drivetrain by
-$a$ from an initial velocity of $v$. Therefore, $\mat{x} =
-\begin{bmatrix}
+\end{bsmallmatrix}\T$ be the input that accelerates both sides of the drivetrain
+by $a$ from an initial velocity of $v$. Therefore, $\mat{x} =
+\begin{bsmallmatrix}
   v & v
-\end{bmatrix}\T$ and $\dot{\mat{x}} =
-\begin{bmatrix}
+\end{bsmallmatrix}\T$ and $\dot{\mat{x}} =
+\begin{bsmallmatrix}
   a & a
-\end{bmatrix}\T$. Substitute these into the state-space model.
+\end{bsmallmatrix}\T$. Substitute these into the state-space model.
 \begin{align*}
   \begin{bmatrix}
     a \\
@@ -200,16 +200,16 @@ $a$ from an initial velocity of $v$. Therefore, $\mat{x} =
 \end{align*}
 
 Let $\mat{u} =
-\begin{bmatrix}
+\begin{bsmallmatrix}
   -K_{v,ang} v & K_{v,ang} v
-\end{bmatrix}\T$ be the input that rotates the drivetrain in place where each
-wheel has a constant velocity $v$. Therefore, $\mat{x} =
-\begin{bmatrix}
+\end{bsmallmatrix}\T$ be the input that rotates the drivetrain in place where
+each wheel has a constant velocity $v$. Therefore, $\mat{x} =
+\begin{bsmallmatrix}
   -v & v
-\end{bmatrix}\T$ and $\dot{\mat{x}} =
-\begin{bmatrix}
+\end{bsmallmatrix}\T$ and $\dot{\mat{x}} =
+\begin{bsmallmatrix}
   0 & 0
-\end{bmatrix}\T$.
+\end{bsmallmatrix}\T$.
 \begin{align*}
   \begin{bmatrix}
     0 \\
@@ -326,16 +326,17 @@ wheel has a constant velocity $v$. Therefore, $\mat{x} =
 \end{align*}
 
 Let $\mat{u} =
-\begin{bmatrix}
+\begin{bsmallmatrix}
   -K_{v,ang} v - K_{a,ang} a & K_{v,ang} v + K_{a,ang} a
-\end{bmatrix}\T$ be the input that rotates the drivetrain in place where each
-wheel has an initial speed of $v$ and accelerates by $a$. Therefore, $\mat{x} =
-\begin{bmatrix}
+\end{bsmallmatrix}\T$ be the input that rotates the drivetrain in place where
+each wheel has an initial speed of $v$ and accelerates by $a$. Therefore,
+$\mat{x} =
+\begin{bsmallmatrix}
   -v & v
-\end{bmatrix}\T$ and $\dot{\mat{x}} =
-\begin{bmatrix}
+\end{bsmallmatrix}\T$ and $\dot{\mat{x}} =
+\begin{bsmallmatrix}
   -a & a
-\end{bmatrix}\T$.
+\end{bsmallmatrix}\T$.
 \begin{align*}
   \begin{bmatrix}
     -a \\

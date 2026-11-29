@@ -210,8 +210,8 @@ equations.
 \end{align*}
 
 This augmented model is a nonlinear vector function where
-$\mat{x} = \begin{bmatrix} x & y & \theta & v_l & v_r \end{bmatrix}\T$ and
-$\mat{u} = \begin{bmatrix} V_l & V_r \end{bmatrix}\T$.
+$\mat{x} = \begin{bsmallmatrix} x & y & \theta & v_l & v_r \end{bsmallmatrix}\T$
+and $\mat{u} = \begin{bsmallmatrix} V_l & V_r \end{bsmallmatrix}\T$.
 \begin{align}
   &f(\mat{x}, \mat{u}) = \nonumber \\
   &\quad \begin{bmatrix}
@@ -633,7 +633,7 @@ have zeroes inserted where $x_l$ and $x_r$ are multiplied in.
 \end{equation*}
 
 This produces the following linear subspace over
-$\mat{x} = \begin{bmatrix}v_l & v_r & x_l & x_r\end{bmatrix}\T$.
+$\mat{x} = \begin{bsmallmatrix}v_l & v_r & x_l & x_r\end{bsmallmatrix}\T$.
 \begin{align}
   \mat{A} &=
   \begin{bmatrix}
@@ -657,8 +657,8 @@ $\mat{x} = \begin{bmatrix}v_l & v_r & x_l & x_r\end{bmatrix}\T$.
 \end{align}
 
 The measurement model for the complete nonlinear model is now
-$\mat{y} = \begin{bmatrix}\theta & x_l & x_r\end{bmatrix}\T$ instead of
-$\mat{y} = \begin{bmatrix}\theta & v_l & v_r\end{bmatrix}\T$.
+$\mat{y} = \begin{bsmallmatrix}\theta & x_l & x_r\end{bsmallmatrix}\T$ instead
+of $\mat{y} = \begin{bsmallmatrix}\theta & v_l & v_r\end{bsmallmatrix}\T$.
 
 \subsubsection{U error estimation}
 

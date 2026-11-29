@@ -33,8 +33,9 @@ functional.
   \intertext{Apply the transpose to the left-hand side of the $\mat{Q}$ term.}
   J &= \sum_{k=0}^\infty ((\mat{x}_k\T\mat{C}\T + \mat{u}_k\T\mat{D}\T)\mat{Q}
     (\mat{C}\mat{x}_k + \mat{D}\mat{u}_k) + \mat{u}_k\T\mat{R}\mat{u}_k)
-  \intertext{Factor out $\begin{bmatrix}\mat{x}_k \\ \mat{u}_k\end{bmatrix}\T$
-    from the left side and $\begin{bmatrix}\mat{x}_k \\ \mat{u}_k\end{bmatrix}$
+  \intertext{Factor out
+    $\begin{bsmallmatrix}\mat{x}_k \\ \mat{u}_k\end{bsmallmatrix}\T$ from the
+    left side and $\begin{bsmallmatrix}\mat{x}_k \\ \mat{u}_k\end{bsmallmatrix}$
     from the right side of each term.}
   J &= \sum_{k=0}^\infty \left(
     \begin{bmatrix}

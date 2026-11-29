@@ -99,10 +99,11 @@ Here's a problem formulation for flywheel MPC.
                      &\mat{u}_{min} \leq \mat{u}_k \leq \mat{u}_{max}
 \end{align*}
 
-where $\mat{x}_k = \begin{bmatrix}\omega\end{bmatrix}\T$,
-$\mat{u}_k = \begin{bmatrix}V\end{bmatrix}\T$, and $\mat{r}$ is the reference.
-Figure \ref{fig:flywheel_mpc_response} shows the closed-loop response, which is
-identical to infinite-horizon LQR with a plant inversion feedforward.
+where $\mat{x}_k = \begin{bsmallmatrix}\omega\end{bsmallmatrix}\T$,
+$\mat{u}_k = \begin{bsmallmatrix}V\end{bsmallmatrix}\T$, and $\mat{r}$ is the
+reference. Figure \ref{fig:flywheel_mpc_response} shows the closed-loop
+response, which is identical to infinite-horizon LQR with a plant inversion
+feedforward.
 \begin{svg}{build/\chapterpath/flywheel_mpc_response}
   \caption{Flywheel MPC response}
   \label{fig:flywheel_mpc_response}
@@ -121,11 +122,12 @@ region.
                      &(x_k - c_x)^2 + (y_k - c_y)^2 \geq r^2
 \end{align*}
 
-where $\mat{x}_k = \begin{bmatrix}x & y & \theta & v_l & v_r\end{bmatrix}\T$,
-$\mat{u}_k = \begin{bmatrix}V_l & V_r\end{bmatrix}\T$, $\mat{r}$ is the
-reference, $(c_x, c_y)$ is the circle's center, and $r$ is the circle's radius.
-Figures \ref{fig:diff_drive_mpc_xy} and \ref{fig:diff_drive_mpc_response} show
-the closed-loop response.
+where $\mat{x}_k =
+\begin{bsmallmatrix}x & y & \theta & v_l & v_r\end{bsmallmatrix}\T$,
+$\mat{u}_k = \begin{bsmallmatrix}V_l & V_r\end{bsmallmatrix}\T$, $\mat{r}$ is
+the reference, $(c_x, c_y)$ is the circle's center, and $r$ is the circle's
+radius. Figures \ref{fig:diff_drive_mpc_xy} and
+\ref{fig:diff_drive_mpc_response} show the closed-loop response.
 \begin{bookfigure}
   \begin{minisvg}{2}{build/\chapterpath/diff_drive_mpc_xy}
     \caption{Differential drive MPC x-y plot}
