@@ -36,6 +36,9 @@ jobs:
         name: e-book PDF (Arch Linux)
         path: controls-engineering-in-frc-ebook.pdf
 
+    - name: Ensure build produced no warnings
+      run: ./.github/workflows/check_build_warnings.py controls-engineering-in-frc-ebook
+
   # ubuntu:
   #   runs-on: ubuntu-26.04
   #   timeout-minutes: 30
@@ -61,6 +64,9 @@ jobs:
   #     with:
   #       name: e-book PDF (Ubuntu)
   #       path: controls-engineering-in-frc-ebook.pdf
+
+  #   - name: Ensure build produced no warnings
+  #     run: ./.github/workflows/check_build_warnings.py controls-engineering-in-frc-ebook
 
   # windows:
   #   runs-on: windows-latest
@@ -93,6 +99,9 @@ jobs:
   #       name: e-book PDF (Windows)
   #       path: controls-engineering-in-frc-ebook.pdf
 
+  #   - name: Ensure build produced no warnings
+  #     run: ./.github/workflows/check_build_warnings.py controls-engineering-in-frc-ebook
+
   macos:
     runs-on: macos-26
     timeout-minutes: 30
@@ -116,3 +125,6 @@ jobs:
       with:
         name: e-book PDF (macOS)
         path: controls-engineering-in-frc-ebook.pdf
+
+    - name: Ensure build produced no warnings
+      run: ./.github/workflows/check_build_warnings.py controls-engineering-in-frc-ebook
