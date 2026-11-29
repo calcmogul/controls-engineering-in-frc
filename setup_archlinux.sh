@@ -3,6 +3,7 @@
 # pacman packages
 #   * biber (for generating bibliography)
 #   * clang (for clang-format to format C++ code snippets)
+#   * git (for commit metadata on the copyright page)
 #   * imagemagick (to compress JPEGs)
 #   * inkscape (to convert SVGs to PDFs)
 #   * make (to run the makefile)
@@ -19,6 +20,7 @@
 sudo pacman -Sy --needed --noconfirm \
   biber \
   clang \
+  git \
   imagemagick \
   inkscape \
   make \

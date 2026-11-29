@@ -1,6 +1,7 @@
 #!/bin/bash
 
 choco install \
+  git \
   imagemagick \
   inkscape
 choco install texlive --version=2025.20250318.0 --params="'/collections:basic /extraPackages:amscls,amsmath,babel-english,biber,biblatex,bookmark,booktabs,caption,colortbl,csquotes,datatool,enumitem,fancyhdr,float,fontspec,footmisc,geometry,glossaries,glossaries-english,hyperref,imakeidx,infwarerr,kvsetkeys,latex,latexmk,listings,ltxcmds,mathtools,mdframed,microtype,needspace,parskip,pgf,placeins,titlesec,tools,tracklang,xetex,xfor,zref'"

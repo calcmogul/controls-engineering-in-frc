@@ -3,6 +3,7 @@
 # apt packages
 #   * biber (for generating bibliography)
 #   * clang-format (to format C++ code snippets)
+#   * git (for commit metadata on the copyright page)
 #   * inkscape (to convert SVGs to PDFs)
 #   * latexmk
 #   * make (to run the makefile)
@@ -17,6 +18,7 @@ sudo apt-get update -y
 sudo apt-get install -y \
   biber \
   clang-format \
+  git \
   inkscape \
   latexmk \
   make \
