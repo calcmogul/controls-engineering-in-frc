@@ -60,6 +60,11 @@
 
 % Font setup
 \usepackage{microtype} % Slightly tweak font spacing for aesthetics
+
+% If a paragraph has no line breaks within tolerance, retry with this much extra
+% interword stretch before allowing overfull lines
+\setlength{\emergencystretch}{2em}
+
 \usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
 
 % Set main fonts
