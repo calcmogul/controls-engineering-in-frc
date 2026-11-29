@@ -1,12 +1,11 @@
 #!/bin/bash
 
 # pacman packages
-#   * base-devel (for `make` to run the makefile)
 #   * biber (for generating bibliography)
 #   * clang (for clang-format to format C++ code snippets)
 #   * imagemagick (to compress JPEGs)
 #   * inkscape (to convert SVGs to PDFs)
-#   * perl-clone (for Clone.pm needed by biber)
+#   * make (to run the makefile)
 #   * python >= 3.6 (for generating plots)
 #   * texlive-bibtexextra (for LaTeX package biblatex)
 #   * texlive-bin (for xelatex)
@@ -18,12 +17,11 @@
 #   * texlive-plaingeneric (for plain (La)TeX packages)
 #   * texlive-xetex (for XeTeX)
 sudo pacman -Sy --needed --noconfirm \
-  base-devel \
   biber \
   clang \
   imagemagick \
   inkscape \
-  perl-clone \
+  make \
   python \
   texlive-bibtexextra \
   texlive-bin \

@@ -14,12 +14,10 @@ brew install \
 # tlmgr packages
 #  * biber (for generating bibliography)
 #  * biblatex (for generating bibliography)
-#  * cm-super (for type1ec.sty)
 #  * csquotes (used by textcomp package)
 #  * datatool (used by xfor package)
 #  * enumitem (customize lists)
-#  * footmisc (used by gensymb)
-#  * gensymb
+#  * footmisc (put footnotes at bottom of the page)
 #  * glossaries (for makeglossaries command)
 #  * glossaries-english (english language module for glossaries package)
 #  * imakeidx (used by listings package)
@@ -32,20 +30,16 @@ brew install \
 #  * tikzmark (for TikZ library tikzmark)
 #  * titlesec (for titletoc package)
 #  * tracklang (used by glossaries package)
-#  * type1cm (for type1cm.sty)
-#  * was (for gensymb package)
 #  * xfor (used by textcase package)
 #  * zref (used by mdframed package)
 sudo /Library/TeX/texbin/tlmgr update --self
 sudo /Library/TeX/texbin/tlmgr install \
   biber \
   biblatex \
-  cm-super \
   csquotes \
   datatool \
   enumitem \
   footmisc \
-  gensymb \
   glossaries \
   glossaries-english \
   imakeidx \
@@ -57,7 +51,5 @@ sudo /Library/TeX/texbin/tlmgr install \
   tikzmark \
   titlesec \
   tracklang \
-  type1cm \
-  was \
   xfor \
   zref
