@@ -18,6 +18,7 @@ brew install \
 #  * biblatex (for generating bibliography)
 #  * csquotes (used by textcomp package)
 #  * datatool (used by xfor package)
+#  * datatool-english (english language module for datatool package)
 #  * enumitem (customize lists)
 #  * footmisc (put footnotes at bottom of the page)
 #  * glossaries (for makeglossaries command)
@@ -40,6 +41,7 @@ sudo /Library/TeX/texbin/tlmgr install \
   biblatex \
   csquotes \
   datatool \
+  datatool-english \
   enumitem \
   footmisc \
   glossaries \
