@@ -44,7 +44,9 @@ def verify_url(filename, line_number, url):
 
         # These links tend to block scripts, so don't return verification
         # failure for them
-        if r.status_code == 403 and url.startswith("https://ethw.org"):
+        if r.status_code == 403 and url.startswith(
+            ("https://ethw.org", "https://reca.lc")
+        ):
             return True
 
         # Allow redirects for YouTube shortlinks
