@@ -64,17 +64,19 @@ measurement equations.
   \mat{P}_{k+1}^+ &= \cov((\mat{I} - \mat{K}_{k+1}\mat{C}_{k+1})
     (\mat{x}_{k+1} - \hat{\mat{x}}_{k+1}^-) - \mat{K}_{k+1}\mat{v}_{k+1})
     \nonumber
-  \intertext{Covariance is a linear operator, so it can be applied to each term
-    separately. Covariance squares terms internally, so the negative sign on
-    $\mat{K}_{k+1}\mat{v}_{k+1}$ is removed.}
+  \intertext{The estimation error $\mat{x}_{k+1} - \hat{\mat{x}}_{k+1}^-$ and
+    the measurement noise $\mat{v}_{k+1}$ are uncorrelated, so the covariance of
+    their sum is the sum of their covariances. Covariance squares terms
+    internally, so the negative sign on $\mat{K}_{k+1}\mat{v}_{k+1}$ is
+    removed.}
   \mat{P}_{k+1}^+ &= \cov((\mat{I} - \mat{K}_{k+1}\mat{C}_{k+1})
-    (\mat{x}_{k+1} - \hat{\mat{x}}_{k+1}^-)) + \cov(\mat{K}_{k+1}\mat{v}_{k+1})\
+    (\mat{x}_{k+1} - \hat{\mat{x}}_{k+1}^-)) + \cov(\mat{K}_{k+1}\mat{v}_{k+1})
     \nonumber
   \intertext{Now just evaluate the covariances.}
   \mat{P}_{k+1}^+ &= (\mat{I} - \mat{K}_{k+1}\mat{C}_{k+1})
     \cov(\mat{x}_{k+1} - \hat{\mat{x}}_{k+1}^-)
     (\mat{I} - \mat{K}_{k+1}\mat{C}_{k+1})\T \nonumber \\
-      &\qquad + \mat{K}_{k+1}cov(\mat{v}_{k+1})\mat{K}_{k+1}\T \nonumber \\
+      &\qquad + \mat{K}_{k+1}\cov(\mat{v}_{k+1})\mat{K}_{k+1}\T \nonumber \\
   \mat{P}_{k+1}^+ &= (\mat{I} - \mat{K}_{k+1}\mat{C}_{k+1})\mat{P}_{k+1}^-
     (\mat{I} - \mat{K}_{k+1}\mat{C}_{k+1})\T +
     \mat{K}_{k+1}\mat{R}_{k+1}\mat{K}_{k+1}\T
@@ -90,34 +92,8 @@ valid for all Kalman gains.
 
 \subsubsection{Finding the optimal Kalman gain}
 
-The error in the \textit{a posteriori} \gls{state} estimation is
-$\mat{x}_{k+1} - \hat{\mat{x}}_{k+1}^+$. We want to minimize the expected value
-of the square of the magnitude of this vector, which can be written as
-$E[(\mat{x}_{k+1} - \hat{\mat{x}}_{k+1}^+)(\mat{x}_{k+1} - \hat{\mat{x}}_{k+1}^+)\T]$.
-By definition, this expected value is the \textit{a posteriori} error covariance
-$\mat{P}_{k+1}^+$. Remember that the eigenvectors of a matrix are the
-fundamental transformation directions of that matrix, and the eigenvalues are
-the magnitudes of those transformations. By minimizing the eigenvalues, we
-minimize the error variance (the uncertainty in the state estimate) for each
-state.
-
-$\mat{P}_{k+1}^+$ is positive definite, so we know all the eigenvalues are
-positive. Therefore, a reasonable quantity to minimize with our choice of Kalman
-gain is the sum of the eigenvalues. We don't have direct access to the
-eigenvalues, but we can use the fact that the sum of the eigenvalues is equal to
-the trace of $\mat{P}_{k+1}^+$ and minimize that instead.\footnote{By
-definition, the characteristic polynomial of an $n \times n$ matrix $\mat{P}$ is
-given by
-\begin{equation*}
-  p(t) = \det(t\mat{I} - \mat{P}) = t^n - \tr(\mat{P}) t^{n-1} + \cdots +
-    (-1)^n \det(\mat{P})
-\end{equation*}
-
-as well as $p(t) = (t - \lambda_1) \ldots (t - \lambda_n)$ where
-$\lambda_1, \ldots, \lambda_n$ are the eigenvalues of $\mat{P}$. The coefficient
-for $t^{n-1}$ in the second polynomial's expansion is
-$-(\lambda_1 + \cdots + \lambda_n)$. Therefore, by matching coefficients for
-$t^{n-1}$, we get $\tr(\mat{P}) = \lambda_1 + \cdots + \lambda_n$.}
+To find the Kalman gain that minimizes $\mat{P}_{k+1}^+$, we'll write
+$\mat{P}_{k+1}^+$ as a quadratic in $\mat{K}_{k+1}$ and complete the square.
 
 We'll start with the equation for $\mat{P}_{k+1}^+$.
 \begin{align*}
@@ -130,7 +106,7 @@ We'll start with the equation for $\mat{P}_{k+1}^+$.
     (\mat{P}_{k+1}^- - \mat{K}_{k+1}\mat{C}_{k+1}\mat{P}_{k+1}^-)
     (\mat{I} - \mat{K}_{k+1}\mat{C}_{k+1})\T + \mat{K}_{k+1}\mat{R}_{k+1}
     \mat{K}_{k+1}\T
-  \intertext{Tranpose each term in $\mat{I} - \mat{K}_{k+1}\mat{C}_{k+1}$.
+  \intertext{Transpose each term in $\mat{I} - \mat{K}_{k+1}\mat{C}_{k+1}$.
     $\mat{I}$ is symmetric, so its transpose is dropped.}
   \mat{P}_{k+1}^+ &=
     (\mat{P}_{k+1}^- - \mat{K}_{k+1}\mat{C}_{k+1}\mat{P}_{k+1}^-)
@@ -167,87 +143,78 @@ derivations after this point more concise.
     \mat{K}_{k+1}\mat{S}_{k+1}\mat{K}_{k+1}\T \label{eq:post_p_update}
 \end{equation}
 
-Now take the trace.
+This is a quadratic in $\mat{K}_{k+1}$, so we'll complete the square. We want to
+write the terms containing $\mat{K}_{k+1}$ as a square centered on some unknown
+gain $\mat{K}_{k+1}^*$. Expanding that square gives
 \begin{align*}
-  \tr(\mat{P}_{k+1}^+) &=
-    \tr(\mat{P}_{k+1}^-) - \tr(\mat{P}_{k+1}^-\mat{C}_{k+1}\T\mat{K}_{k+1}\T) -
-    \tr(\mat{K}_{k+1}\mat{C}_{k+1}\mat{P}_{k+1}^-) \\
-    &\qquad + \tr(\mat{K}_{k+1}\mat{S}_{k+1}\mat{K}_{k+1}\T)
-  \intertext{Transpose one of the terms twice.}
-  \tr(\mat{P}_{k+1}^+) &= \tr(\mat{P}_{k+1}^-) -
-    \tr((\mat{K}_{k+1}\mat{C}_{k+1}\mat{P}_{k+1}^{-\mathsf{T}})\T) -
-    \tr(\mat{K}_{k+1}\mat{C}_{k+1}\mat{P}_{k+1}^-) \\
-    &\qquad + \tr(\mat{K}_{k+1}\mat{S}_{k+1}\mat{K}_{k+1}\T)
-  \intertext{$\mat{P}_{k+1}^-$ is symmetric, so we can drop the transpose.}
-  \tr(\mat{P}_{k+1}^+) &= \tr(\mat{P}_{k+1}^-) -
-    \tr((\mat{K}_{k+1}\mat{C}_{k+1}\mat{P}_{k+1}^-)\T) -
-    \tr(\mat{K}_{k+1}\mat{C}_{k+1}\mat{P}_{k+1}^-) \\
-    &\qquad + \tr(\mat{K}_{k+1}\mat{S}_{k+1}\mat{K}_{k+1}\T)
-  \intertext{The trace of a matrix is equal to the trace of its transpose since
-    the elements used in the trace are on the diagonal.}
-  \tr(\mat{P}_{k+1}^+) &= \tr(\mat{P}_{k+1}^-) -
-    \tr(\mat{K}_{k+1}\mat{C}_{k+1}\mat{P}_{k+1}^-) -
-    \tr(\mat{K}_{k+1}\mat{C}_{k+1}\mat{P}_{k+1}^-) \\
-    &\qquad + \tr(\mat{K}_{k+1}\mat{S}_{k+1}\mat{K}_{k+1}\T) \\
-  \tr(\mat{P}_{k+1}^+) &= \tr(\mat{P}_{k+1}^-) -
-    2\tr(\mat{K}_{k+1}\mat{C}_{k+1}\mat{P}_{k+1}^-) +
-    \tr(\mat{K}_{k+1}\mat{S}_{k+1}\mat{K}_{k+1}\T)
+  &(\mat{K}_{k+1} - \mat{K}_{k+1}^*)\mat{S}_{k+1}
+    (\mat{K}_{k+1} - \mat{K}_{k+1}^*)\T \\
+    &\qquad = \mat{K}_{k+1}\mat{S}_{k+1}\mat{K}_{k+1}\T -
+    \mat{K}_{k+1}^*\mat{S}_{k+1}\mat{K}_{k+1}\T \\
+    &\qquad\qquad - \mat{K}_{k+1}\mat{S}_{k+1}\mat{K}_{k+1}^{*\mathsf{T}} +
+    \mat{K}_{k+1}^*\mat{S}_{k+1}\mat{K}_{k+1}^{*\mathsf{T}}
 \end{align*}
 
-Given theorems \ref{thm:partial_tr_aba} and \ref{thm:partial_tr_ac}
-\begin{theorem}
-  \label{thm:partial_tr_aba}
-
-  $\frac{\partial}{\partial\mat{A}}\tr(\mat{A}\mat{B}\mat{A}\T) =
-    2\mat{A}\mat{B}$ where $\mat{B}$ is symmetric.
-\end{theorem}
-\begin{theorem}
-  \label{thm:partial_tr_ac}
-
-  $\frac{\partial}{\partial\mat{A}}\tr(\mat{A}\mat{C}) = \mat{C}\T$
-\end{theorem}
-
-find the minimum of the trace of $\mat{P}_{k+1}^+$ by taking the partial
-derivative with respect to $\mat{K}$ and setting the result to $\mat{0}$.
+The first term matches $\mat{K}_{k+1}\mat{S}_{k+1}\mat{K}_{k+1}\T$ in equation
+\eqref{eq:post_p_update}. For the second and third terms to match
+$-\mat{P}_{k+1}^-\mat{C}_{k+1}\T\mat{K}_{k+1}\T$ and
+$-\mat{K}_{k+1}\mat{C}_{k+1}\mat{P}_{k+1}^-$ for every $\mat{K}_{k+1}$, we need
 \begin{align*}
-  \frac{\partial\tr(\mat{P}_{k+1}^+)}{\partial\mat{K}} &=
-    \mat{0} - 2(\mat{C}_{k+1}\mat{P}_{k+1}^-)\T + 2\mat{K}_{k+1}\mat{S}_{k+1} \\
-  \frac{\partial\tr(\mat{P}_{k+1}^+)}{\partial\mat{K}} &=
-    -2\mat{P}_{k+1}^{-\mathsf{T}}\mat{C}_{k+1}\T + 2\mat{K}_{k+1}\mat{S}_{k+1}
+  \mat{K}_{k+1}^*\mat{S}_{k+1} &= \mat{P}_{k+1}^-\mat{C}_{k+1}\T \\
+  \mat{S}_{k+1}\mat{K}_{k+1}^{*\mathsf{T}} &= \mat{C}_{k+1}\mat{P}_{k+1}^-
+\end{align*}
+
+These are transposes of each other since $\mat{P}_{k+1}^-$ and $\mat{S}_{k+1}$
+are symmetric, so they're the same condition. $\mat{S}_{k+1}$ is positive
+definite and thus invertible, so we can solve the first one for
+$\mat{K}_{k+1}^*$.
+\begin{equation*}
+  \mat{K}_{k+1}^* = \mat{P}_{k+1}^-\mat{C}_{k+1}\T\mat{S}_{k+1}^{-1}
+\end{equation*}
+
+Now substitute both conditions into equation \eqref{eq:post_p_update}.
+\begin{align*}
+  \mat{P}_{k+1}^+ &=
+    \mat{P}_{k+1}^- - \mat{K}_{k+1}^*\mat{S}_{k+1}\mat{K}_{k+1}\T -
+    \mat{K}_{k+1}\mat{S}_{k+1}\mat{K}_{k+1}^{*\mathsf{T}} +
+    \mat{K}_{k+1}\mat{S}_{k+1}\mat{K}_{k+1}\T
+  \intertext{Add and subtract
+    $\mat{K}_{k+1}^*\mat{S}_{k+1}\mat{K}_{k+1}^{*\mathsf{T}}$.}
+  \mat{P}_{k+1}^+ &=
+    \mat{P}_{k+1}^- - \mat{K}_{k+1}^*\mat{S}_{k+1}\mat{K}_{k+1}^{*\mathsf{T}}
     \\
-  \frac{\partial\tr(\mat{P}_{k+1}^+)}{\partial\mat{K}} &=
-    -2\mat{P}_{k+1}^-\mat{C}_{k+1}\T + 2\mat{K}_{k+1}\mat{S}_{k+1} \\
-  \mat{0} &= -2\mat{P}_{k+1}^-\mat{C}_{k+1}\T + 2\mat{K}_{k+1}\mat{S}_{k+1} \\
-  2\mat{K}_{k+1}\mat{S}_{k+1} &= 2\mat{P}_{k+1}^-\mat{C}_{k+1}\T \\
-  \mat{K}_{k+1}\mat{S}_{k+1} &= \mat{P}_{k+1}^-\mat{C}_{k+1}\T \\
-  \mat{K}_{k+1} &= \mat{P}_{k+1}^-\mat{C}_{k+1}\T\mat{S}_{k+1}^{-1}
+    &\qquad + \mat{K}_{k+1}^*\mat{S}_{k+1}\mat{K}_{k+1}^{*\mathsf{T}} -
+    \mat{K}_{k+1}^*\mat{S}_{k+1}\mat{K}_{k+1}\T \\
+    &\qquad - \mat{K}_{k+1}\mat{S}_{k+1}\mat{K}_{k+1}^{*\mathsf{T}} +
+    \mat{K}_{k+1}\mat{S}_{k+1}\mat{K}_{k+1}\T
+  \intertext{The last four terms factor into a square.}
+  \mat{P}_{k+1}^+ &=
+    \mat{P}_{k+1}^- - \mat{K}_{k+1}^*\mat{S}_{k+1}\mat{K}_{k+1}^{*\mathsf{T}}
+    + (\mat{K}_{k+1} - \mat{K}_{k+1}^*)\mat{S}_{k+1}
+    (\mat{K}_{k+1} - \mat{K}_{k+1}^*)\T
 \end{align*}
 
-This is the optimal Kalman gain.
+$\mat{S}_{k+1}$ is positive definite, so the last term is positive
+semidefinite for every $\mat{K}_{k+1}$ and is zero only when
+$\mat{K}_{k+1} = \mat{K}_{k+1}^*$. Any other Kalman gain adds uncertainty.
+
+Therefore, $\mat{K}_{k+1}^*$ is the unique minimum, and it is the optimal
+Kalman gain.
+\begin{equation*}
+  \mat{K}_{k+1} = \mat{P}_{k+1}^-\mat{C}_{k+1}\T\mat{S}_{k+1}^{-1}
+\end{equation*}
 
 \subsubsection{Simplified \textit{a posteriori} estimate covariance update
   equation}
 
-If the optimal Kalman gain is used, the \textit{a posteriori} estimate
-covariance matrix update equation can be simplified. First, we'll manipulate the
-equation for the optimal Kalman gain.
+If the optimal Kalman gain is used, the last term of the completed square is
+zero, so the \textit{a posteriori} estimate covariance matrix update equation
+can be simplified.
 \begin{align*}
-  \mat{K}_{k+1} &= \mat{P}_{k+1}^-\mat{C}_{k+1}\T\mat{S}_{k+1}^{-1} \\
-  \mat{K}_{k+1}\mat{S}_{k+1} &= \mat{P}_{k+1}^-\mat{C}_{k+1}\T \\
-  \mat{K}_{k+1}\mat{S}_{k+1}\mat{K}_{k+1}\T &=
-    \mat{P}_{k+1}^-\mat{C}_{k+1}\T\mat{K}_{k+1}\T
-\end{align*}
-
-Now we'll substitute it into equation \eqref{eq:post_p_update}.
-\begin{align*}
-  \mat{P}_{k+1}^+ &=
-    \mat{P}_{k+1}^- - \mat{P}_{k+1}^-\mat{C}_{k+1}\T\mat{K}_{k+1}\T -
-    \mat{K}_{k+1}\mat{C}_{k+1}\mat{P}_{k+1}^- +
-    \mat{K}_{k+1}\mat{S}_{k+1}\mat{K}_{k+1}\T \\
-  \mat{P}_{k+1}^+ &=
-    \mat{P}_{k+1}^- - \mat{P}_{k+1}^-\mat{C}_{k+1}\T\mat{K}_{k+1}\T -
-    \mat{K}_{k+1}\mat{C}_{k+1}\mat{P}_{k+1}^- +
-    (\mat{P}_{k+1}^-\mat{C}_{k+1}\T\mat{K}_{k+1}\T) \\
+  \mat{P}_{k+1}^+ &= \mat{P}_{k+1}^- -
+    \mat{K}_{k+1}\mat{S}_{k+1}\mat{K}_{k+1}\T
+  \intertext{Substitute in
+    $\mat{S}_{k+1}\mat{K}_{k+1}\T = \mat{C}_{k+1}\mat{P}_{k+1}^-$.}
   \mat{P}_{k+1}^+ &=
     \mat{P}_{k+1}^- - \mat{K}_{k+1}\mat{C}_{k+1}\mat{P}_{k+1}^-
   \intertext{Factor out $\mat{P}_{k+1}^-$ to the right.}
@@ -272,9 +239,8 @@ covariance update equation derivations.
 
 A Kalman filter chooses the Kalman gain $\mat{K}_{k+1}$ in the correct equation
 $\hat{\mat{x}}_{k+1}^+ = \hat{\mat{x}}_{k+1}^- + \mat{K}_{k+1}(\mat{y}_{k+1} -
-\hat{\mat{y}}_{k+1})$ such that the eigenvalues of $\mat{P}$ are minimized. This
-minimizes the error variances and thus the dimensions of the uncertainty
-ellipsoid over time.
+\hat{\mat{y}}_{k+1})$ such that the error covariance $\mat{P}$, and thus the
+size of the uncertainty ellipsoid, is minimized.
 
 If $\mat{A}$, $\mat{C}$, $\mat{Q}$, $\mat{R}$, and the update period are
 constant, the $(\mat{A}, \mat{C})$ pair is detectable, and the predict and
