@@ -133,6 +133,8 @@
 \urlstyle{same}
 % Let URLs stretch between characters so lines containing them can break cleanly
 \Urlmuskip=0mu plus 1mu
+% Also allow URLs to break after hyphens
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\-}
 
 % Load after hyperref
 \usepackage[nopostdot,
