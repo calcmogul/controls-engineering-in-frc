@@ -36,6 +36,9 @@ of $\mat{A} - \mat{B}\mat{K}$. $\mat{A}$ and $\mat{B}$ are inherent to the
 designer. For equation \eqref{eq:cont_ss_ctrl_x} to reach steady-state, the
 eigenvalues of $\mat{A} - \mat{B}\mat{K}$ must be in the left-half plane.
 There will be steady-state error if $\mat{A}\mat{r} \ne \mat{0}$.
+
+Table \ref{tab:cont_controller_matrix_dimensions} shows the dimensions of each
+matrix and vector in the closed-loop controller.
 \begin{booktable}
   \begin{tabular}{|lll|}
     \hline
@@ -54,4 +57,5 @@ There will be steady-state error if $\mat{A}\mat{r} \ne \mat{0}$.
     \hline
   \end{tabular}
   \caption{Controller matrix dimensions}
+  \label{tab:cont_controller_matrix_dimensions}
 \end{booktable}

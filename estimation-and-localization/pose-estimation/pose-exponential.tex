@@ -347,7 +347,9 @@ these with Taylor series expansions.
   update it.
 \end{theorem}
 
-Figures \ref{fig:pose_estimation_comparison_xy} through
+Figures \ref{fig:pose_estimation_comparison_xy},
+\ref{fig:pose_estimation_comparison_x_error},
+\ref{fig:pose_estimation_comparison_y_error}, and
 \ref{fig:pose_estimation_comparison_heading_error} show the pose estimation
 errors of forward Euler odometry and pose exponential odometry for a feedforward
 S-curve trajectory (dt $= 20$ ms).
@@ -358,12 +360,14 @@ S-curve trajectory (dt $= 20$ ms).
   \end{minisvg}
   \hfill
   \begin{minisvg}{2}{build/\chapterpath/pose_estimation_comparison_x_error}
-    \caption{Pose estimation  comparison\\(x error vs time)}
+    \caption{Pose estimation comparison\\(x error vs time)}
+    \label{fig:pose_estimation_comparison_x_error}
   \end{minisvg}
 \end{bookfigure}
 \begin{bookfigure}
   \begin{minisvg}{2}{build/\chapterpath/pose_estimation_comparison_y_error}
     \caption{Pose estimation comparison\\(y error vs time)}
+    \label{fig:pose_estimation_comparison_y_error}
   \end{minisvg}
   \begin{minisvg}{2}{build/\chapterpath/pose_estimation_comparison_heading_error}
     \caption{Pose estimation comparison\\(heading error vs time)}

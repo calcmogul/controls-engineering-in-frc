@@ -15,7 +15,7 @@ controllers; we'll cover examples of each.
 \gls{plant} for the input that will make the \gls{plant} track a desired state.
 This is called inversion because in a block diagram, the inverted \gls{plant}
 feedforward and \gls{plant} cancel out to produce a unity system from input to
-output.
+output (see figure \ref{fig:plant_inversion_feedforward}).
 \begin{bookfigure}
   \begin{tikzpicture}[auto, >=latex']
     \fontsize{9pt}{10pt}
@@ -40,6 +40,7 @@ output.
   \end{tikzpicture}
 
   \caption{Open-loop control system with plant inversion feedforward}
+  \label{fig:plant_inversion_feedforward}
 \end{bookfigure}
 
 While it can be an effective tool, the following should be kept in mind.

@@ -221,9 +221,10 @@ integration method. This gives theorem \ref{thm:rk4}.
   \end{center}
 \end{theorem}
 
-Here's a reference implementation.
+Snippet \ref{lst:rk4} shows a reference implementation.
 \begin{coderemote}{cpp}{snippets/rk4.hpp}
   \caption{RK4 implementation in C++}
+  \label{lst:rk4}
 \end{coderemote}
 
 Other methods of Runge-Kutta integration exist with various
@@ -268,7 +269,8 @@ It uses an adaptive stepsize to enforce an upper bound on the integration error.
   when subtracted from the first solution, gives the error estimate.
 \end{theorem}
 
-Here's a reference implementation.
+Snippet \ref{lst:rkdp} shows a reference implementation.
 \begin{coderemote}{cpp}{snippets/rkdp.hpp}
   \caption{RKDP implementation in C++}
+  \label{lst:rkdp}
 \end{coderemote}

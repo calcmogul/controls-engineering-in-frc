@@ -136,7 +136,8 @@ estimate of the current, so the voltage is reduced before the current threshold
 is exceeded. Reactive current limiting uses an actual current measurement, so
 the voltage is reduced after the current threshold is exceeded.
 
-The following pseudocode demonstrates each type of current limiting.
+Snippet \ref{lst:current_limiting} demonstrates each type of current limiting in
+pseudocode.
 \begin{code}
   \begin{lstlisting}[style=customPython]
 # Normal feedback control
@@ -155,4 +156,5 @@ if I > I_max:
     V = I_max * R + omega / Kv
   \end{lstlisting}
   \caption{Limits current of DC motor to $I_{max}$}
+  \label{lst:current_limiting}
 \end{code}

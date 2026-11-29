@@ -7,6 +7,9 @@
 \begin{equation}
   Y = (P_1 P_2)X
 \end{equation}
+
+Figure \ref{fig:cascaded_blocks} simplifies to figure
+\ref{fig:cascaded_blocks_simplified}.
 \begin{nofloatfigure}
   \begin{tikzpicture}[auto, >=latex']
     % Place the blocks
@@ -22,6 +25,7 @@
   \end{tikzpicture}
 
   \caption{Cascaded blocks}
+  \label{fig:cascaded_blocks}
 \end{nofloatfigure}
 \begin{nofloatfigure}
   \begin{tikzpicture}[auto, >=latex']
@@ -36,12 +40,16 @@
   \end{tikzpicture}
 
   \caption{Simplified cascaded blocks}
+  \label{fig:cascaded_blocks_simplified}
 \end{nofloatfigure}
 
 \section{Combining blocks in parallel}
 \begin{equation}
   Y = P_1 X \pm P_2 X
 \end{equation}
+
+Figure \ref{fig:parallel_blocks} simplifies to figure
+\ref{fig:parallel_blocks_simplified}.
 \begin{nofloatfigure}
   \begin{tikzpicture}[auto, >=latex']
     % Place the blocks
@@ -61,6 +69,7 @@
   \end{tikzpicture}
 
   \caption{Parallel blocks}
+  \label{fig:parallel_blocks}
 \end{nofloatfigure}
 \begin{nofloatfigure}
   \begin{tikzpicture}[auto, >=latex']
@@ -75,12 +84,16 @@
   \end{tikzpicture}
 
   \caption{Simplified parallel blocks}
+  \label{fig:parallel_blocks_simplified}
 \end{nofloatfigure}
 
 \section{Removing a block from a feedforward loop}
 \begin{equation}
   Y = P_1 X \pm P_2 X
 \end{equation}
+
+Figure \ref{fig:feedforward_loop} transforms into figure
+\ref{fig:feedforward_loop_transformed}.
 \begin{nofloatfigure}
   \begin{tikzpicture}[auto, >=latex']
     % Place the blocks
@@ -100,6 +113,7 @@
   \end{tikzpicture}
 
   \caption{Feedforward loop}
+  \label{fig:feedforward_loop}
 \end{nofloatfigure}
 \begin{nofloatfigure}
   \begin{tikzpicture}[auto, >=latex']
@@ -122,12 +136,16 @@
   \end{tikzpicture}
 
   \caption{Transformed feedforward loop}
+  \label{fig:feedforward_loop_transformed}
 \end{nofloatfigure}
 
 \section{Eliminating a feedback loop}
 \begin{equation}
   Y = P_1 (X \mp P_2 Y)
 \end{equation}
+
+Figure \ref{fig:feedback_loop} simplifies to figure
+\ref{fig:feedback_loop_simplified}.
 \begin{nofloatfigure}
   \begin{tikzpicture}[auto, >=latex']
     % Place the blocks
@@ -146,6 +164,7 @@
   \end{tikzpicture}
 
   \caption{Feedback loop}
+  \label{fig:feedback_loop}
 \end{nofloatfigure}
 \begin{nofloatfigure}
   \begin{tikzpicture}[auto, >=latex']
@@ -160,12 +179,16 @@
   \end{tikzpicture}
 
   \caption{Simplified feedback loop}
+  \label{fig:feedback_loop_simplified}
 \end{nofloatfigure}
 
 \section{Removing a block from a feedback loop}
 \begin{equation}
   Y = P_1 (X \mp P_2 Y)
 \end{equation}
+
+Figure \ref{fig:feedback_loop_block_removal} transforms into figure
+\ref{fig:feedback_loop_block_removal_transformed}.
 \begin{nofloatfigure}
   \begin{tikzpicture}[auto, >=latex']
     % Place the blocks
@@ -184,6 +207,7 @@
   \end{tikzpicture}
 
   \caption{Feedback loop}
+  \label{fig:feedback_loop_block_removal}
 \end{nofloatfigure}
 \begin{nofloatfigure}
   \begin{tikzpicture}[auto, >=latex']
@@ -205,4 +229,5 @@
   \end{tikzpicture}
 
   \caption{Transformed feedback loop}
+  \label{fig:feedback_loop_block_removal_transformed}
 \end{nofloatfigure}
