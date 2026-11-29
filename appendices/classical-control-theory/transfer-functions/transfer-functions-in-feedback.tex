@@ -118,9 +118,9 @@ This system is second-order because it has two poles; one corresponds to
 velocity and the other corresponds to current.
 
 Compare the step response of this \gls{system} (figure
-\ref{fig:tf_dc_motor_second_order_step}) with the step response of this
+\ref{fig:tf_dc_motor_second_order_step_response}) with the step response of this
 \gls{system} with $L$ set to zero (figure
-\ref{fig:tf_dc_motor_first_order_step}). For small values of $K$, both
+\ref{fig:tf_dc_motor_first_order_step_response}). For small values of $K$, both
 \glspl{system} are stable and have nearly indistinguishable
 \glspl{step response} on a long timescale. The high frequency dynamics only
 cause oscillation for large values of $K$ that induce fast
@@ -128,14 +128,14 @@ cause oscillation for large values of $K$ that induce fast
 second-order model and its first-order approximation are similar for low
 frequency operating regimes.
 \begin{bookfigure}
-  \begin{minisvg}{2}{build/figs/dc_motor_second_order_step}
+  \begin{minisvg}{2}{build/figs/dc_motor_second_order_step_response}
     \caption{Step response of DC motor second-order model ($L = 230$ μH)}
-    \label{fig:tf_dc_motor_second_order_step}
+    \label{fig:tf_dc_motor_second_order_step_response}
   \end{minisvg}
   \hfill
-  \begin{minisvg}{2}{build/figs/dc_motor_first_order_step}
+  \begin{minisvg}{2}{build/figs/dc_motor_first_order_step_response}
     \caption{Step response of DC motor first-order model ($L = 0$ μH)}
-    \label{fig:tf_dc_motor_first_order_step}
+    \label{fig:tf_dc_motor_first_order_step_response}
   \end{minisvg}
 \end{bookfigure}
 

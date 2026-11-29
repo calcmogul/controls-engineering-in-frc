@@ -72,7 +72,7 @@ def main():
     plt.legend()
 
     if "--noninteractive" in sys.argv:
-        latex.savefig("dc_motor_second_order_step")
+        latex.savefig("dc_motor_second_order_step_response")
     else:
         plt.show()
 

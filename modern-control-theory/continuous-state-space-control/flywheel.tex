@@ -292,21 +292,22 @@ desired case of positive acceleration.
 This analysis assumes that the motor is well coupled to the mass and that the
 time constant of the inductor is small enough that it doesn't factor into the
 motor equations. The latter is usually a good assumption for a DC motor (see
-figures \ref{fig:cs_ss_dc_motor_second_order_step} and
-\ref{fig:cs_ss_dc_motor_first_order_step}). Notice the millisecond-timescale
-oscillation in figure \ref{fig:cs_ss_dc_motor_second_order_step} compared to
-figure \ref{fig:cs_ss_dc_motor_first_order_step}. If more mass is added to the
+figures \ref{fig:cs_ss_dc_motor_second_order_step_response} and
+\ref{fig:cs_ss_dc_motor_first_order_step_response}). Notice the
+millisecond-timescale oscillation in figure
+\ref{fig:cs_ss_dc_motor_second_order_step_response} compared to figure
+\ref{fig:cs_ss_dc_motor_first_order_step_response}. If more mass is added to the
 motor armature, the response timescales increase and the inductance matters even
 less.
 \begin{bookfigure}
-  \begin{minisvg}{2}{build/figs/dc_motor_second_order_step}
+  \begin{minisvg}{2}{build/figs/dc_motor_second_order_step_response}
     \caption{Step response of DC motor second-order model ($L = 230$ μH)}
-    \label{fig:cs_ss_dc_motor_second_order_step}
+    \label{fig:cs_ss_dc_motor_second_order_step_response}
   \end{minisvg}
   \hfill
-  \begin{minisvg}{2}{build/figs/dc_motor_first_order_step}
+  \begin{minisvg}{2}{build/figs/dc_motor_first_order_step_response}
     \caption{Step response of DC motor first-order model ($L = 0$ μH)}
-    \label{fig:cs_ss_dc_motor_first_order_step}
+    \label{fig:cs_ss_dc_motor_first_order_step_response}
   \end{minisvg}
 \end{bookfigure}
 
