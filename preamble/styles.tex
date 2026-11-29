@@ -243,16 +243,16 @@
 
 % Creates an environment for each type of theorem and assigns it a theorem text
 % style from the "Theorem Styles" section above and a colored box from above
-\newenvironment{theorem}{\begin{tBox}\begin{theoremeT}}%
+\newenvironment{theorem}{\par\begin{tBox}\begin{theoremeT}}%
   {\end{theoremeT}\end{tBox}}
-\newenvironment{exercise}{\begin{eBox}\begin{exerciseT}}%
+\newenvironment{exercise}{\par\begin{eBox}\begin{exerciseT}}%
   {\hfill{\color{themecolor}\tiny\ensuremath{\blacksquare}}%
    \end{exerciseT}\end{eBox}}
-\newenvironment{definition}{\begin{dBox}\begin{definitionT}}%
+\newenvironment{definition}{\par\begin{dBox}\begin{definitionT}}%
   {\end{definitionT}\end{dBox}}
 \newenvironment{example}{\begin{exampleT}}%
   {\hfill{\tiny\ensuremath{\blacksquare}}\end{exampleT}}
-\newenvironment{corollary}{\begin{cBox}\begin{corollaryT}}%
+\newenvironment{corollary}{\par\begin{cBox}\begin{corollaryT}}%
   {\end{corollaryT}\end{cBox}}
 
 % REMARK ENVIRONMENT
