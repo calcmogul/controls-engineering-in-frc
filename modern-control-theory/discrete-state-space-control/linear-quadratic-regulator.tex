@@ -172,8 +172,8 @@ would use small values to conserve their limited fuel supply.
 
 \subsection{Pole placement vs LQR}
 
-This example uses the following continuous second-order \gls{model} for a CIM
-motor (a DC motor).
+This example uses the following continuous second-order \gls{model} for a DC
+motor.
 \begin{align*}
   \mat{A} = \begin{bmatrix}
     -\frac{b}{J} & \frac{K_t}{J} \\
@@ -211,7 +211,7 @@ With Bryson's rule, this means an angular velocity tolerance of $20$ rad/s, an
 infinite current tolerance (in other words, we don't care what the current
 does), and a voltage tolerance of $12$ V.
 \begin{svg}{build/\chapterpath/case_study_pp_lqr}
-  \caption{Time-domain response of CIM motor second-order model with pole
+  \caption{Time-domain response of DC motor second-order model with pole
     placement and LQR}
   \label{fig:case_study_pp_lqr}
 \end{svg}

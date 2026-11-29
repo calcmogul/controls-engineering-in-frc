@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 
-"""Plots time domain response of a second-order CIM motor model."""
+"""Plots time domain response of a first-order DC motor model."""
 
 import sys
 
@@ -25,25 +25,27 @@ def main():
     Ke = 0.0181  # V/rad/s
     Kt = 0.0181  # N-m/A
     R = 0.0902  # Ω
-    L = 230e-6  # H
 
     # From sum of forces:
     #
-    #   Jα + bω = Kₜi                    (1)
-    #   α + b/J ω = Kₜ/J i
-    #   α = -b/J ω + Kₜ/J i
-    #   α = -b/J ω + Kₜ/J i + 0 V
+    #   Jα + bω = Kₜi                        (1)
     #
     # From Kirchoff's voltage law:
     #
-    #   L di/dt + Ri = V - Kₑω           (2)
-    #   di/dt + R/L i = V/L - Kₑ/L ω
-    #   di/dt = -R/L i + V/L - Kₑ/L ω
-    #   di/dt = -R/L i + 1/L V - Kₑ/L ω
-    #   di/dt = -Kₑ/L ω - R/L i + 1/L V
-    A = np.array([[-b / J, Kt / J], [-Ke / L, -R / L]])
-    B = np.array([[0], [1 / L]])
-    C = np.array([[1, 0]])
+    #   Ri = V - Kₑω                         (2)
+    #   i = V/R - Kₑ/R ω
+    #
+    # Plug (2) into (1).
+    #
+    #   Jα + bω = Kₜ(V/R - KₜKₑ/R ω)
+    #   Jα + bω = KₜV/R - KₜKₑ/R ω
+    #   Jα = KₜV/R - KₜKₑ/R ω - bω
+    #   α = KₜV/(RJ) - KₜKₑ/(RJ) ω - b/J ω
+    #   α = Kₜ/(RJ) V - (KₜKₑ/(RJ) + b/J) ω
+    #   α = -(KₜKₑ/(RJ) + b/J)ω + Kt/(RJ) V
+    A = np.array([[-(Kt * Ke / (R * J) + b / J)]])
+    B = np.array([[Kt / (R * J)]])
+    C = np.array([[1]])
     D = np.array([[0]])
     system = StateSpace(A, B, C, D).to_discrete(dt)
 
@@ -51,8 +53,8 @@ def main():
     plt.xlabel("Time (ms)")
     plt.ylabel("Angular velocity (rad/s)")
 
-    r = np.array([[1], [0]])
-    x = np.array([[0], [0]])
+    r = np.array([[1]])
+    x = np.array([[0]])
     xs = [x[0, 0]]
     ts = [0]
     t = 0
@@ -72,7 +74,7 @@ def main():
     plt.legend()
 
     if "--noninteractive" in sys.argv:
-        latex.savefig("cim_second_order_step")
+        latex.savefig("dc_motor_first_order_step")
     else:
         plt.show()
 

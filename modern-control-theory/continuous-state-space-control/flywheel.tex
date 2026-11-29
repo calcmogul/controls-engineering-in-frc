@@ -291,22 +291,22 @@ desired case of positive acceleration.
 
 This analysis assumes that the motor is well coupled to the mass and that the
 time constant of the inductor is small enough that it doesn't factor into the
-motor equations. The latter is a pretty good assumption for a CIM motor with the
-following constants: $J = 3.2284 \times 10^{-6}$ $kg$-$m^2$,
-$b = 3.5077 \times 10^{-6}$ $N$-$m$-$s$, $K_e = K_t = 0.0181 \,V/rad/s$,
-$R = 0.0902 \,\Omega$, and $L = 230$ μH. Notice the millisecond-timescale
-oscillation in figure \ref{fig:cs_ss_cim_second_order_step} compared to figure
-\ref{fig:cs_ss_cim_first_order_step}. If more mass is added to the motor
-armature, the response timescales increase and the inductance matters even less.
+motor equations. The latter is usually a good assumption for a DC motor (see
+figures \ref{fig:cs_ss_dc_motor_second_order_step} and
+\ref{fig:cs_ss_dc_motor_first_order_step}). Notice the millisecond-timescale
+oscillation in figure \ref{fig:cs_ss_dc_motor_second_order_step} compared to
+figure \ref{fig:cs_ss_dc_motor_first_order_step}. If more mass is added to the
+motor armature, the response timescales increase and the inductance matters even
+less.
 \begin{bookfigure}
-  \begin{minisvg}{2}{build/figs/cim_second_order_step}
-    \caption{Step response of CIM motor second-order model ($L = 230$ μH)}
-    \label{fig:cs_ss_cim_second_order_step}
+  \begin{minisvg}{2}{build/figs/dc_motor_second_order_step}
+    \caption{Step response of DC motor second-order model ($L = 230$ μH)}
+    \label{fig:cs_ss_dc_motor_second_order_step}
   \end{minisvg}
   \hfill
-  \begin{minisvg}{2}{build/figs/cim_first_order_step}
-    \caption{Step response of CIM motor first-order model ($L = 0$ μH)}
-    \label{fig:cs_ss_cim_first_order_step}
+  \begin{minisvg}{2}{build/figs/dc_motor_first_order_step}
+    \caption{Step response of DC motor first-order model ($L = 0$ μH)}
+    \label{fig:cs_ss_dc_motor_first_order_step}
   \end{minisvg}
 \end{bookfigure}
 

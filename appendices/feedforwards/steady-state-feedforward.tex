@@ -218,22 +218,22 @@ If the augmented matrix in theorem \ref{thm:steady-state_ff} is square (number
 of \glspl{input} = number of \glspl{output}), the normal matrix inverse can be
 used instead.
 
-\subsubsection{Case study: second-order CIM motor model}
+\subsubsection{Case study: DC motor}
 
 Each feedforward implementation has advantages. The steady-state feedforward
 allows using specific actuators to maintain the \gls{reference} at steady-state.
 \Gls{plant} inversion doesn't support this, but can be used for \gls{reference}
 \gls{tracking} as well with the same tuning parameters as LQR design. Figure
-\ref{fig:case_study_ss_ff1} shows both types of feedforwards applied to a
-second-order CIM motor model.
+\ref{fig:case_study_ss_ff1} shows both types of feedforwards applied to a DC
+motor.
 \begin{bookfigure}
   \begin{minisvg}{2}{build/\partpath/case_study_ss_ff1}
-    \caption{Time-domain response of CIM motor (feedforwards)}
+    \caption{Time-domain response of DC motor (feedforwards)}
     \label{fig:case_study_ss_ff1}
   \end{minisvg}
   \hfill
   \begin{minisvg}{2}{build/\partpath/case_study_ss_ff2}
-    \caption{Time-domain response of CIM motor (plant inversion)}
+    \caption{Time-domain response of DC motor (plant inversion)}
     \label{fig:case_study_ss_ff2}
   \end{minisvg}
 \end{bookfigure}

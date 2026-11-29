@@ -101,19 +101,19 @@ single pole controller to place that pole anywhere on the real axis.
 
 This analysis assumes that the motor is well coupled to the mass and that the
 time constant of the inductor is small enough that it doesn't factor into the
-motor equations. The latter is a pretty good assumption for a CIM motor (see
-figures \ref{fig:cs_tf_cim_second_order_step} and
-\ref{fig:cs_tf_cim_first_order_step}). If more mass is added to the motor
+motor equations. The latter is usually a good assumption for a DC motor (see
+figures \ref{fig:cs_tf_dc_motor_second_order_step} and
+\ref{fig:cs_tf_dc_motor_first_order_step}). If more mass is added to the motor
 armature, the response timescales increase and the inductance matters even less.
 \begin{bookfigure}
-  \begin{minisvg}{2}{build/figs/cim_second_order_step}
-    \caption{Step response of CIM motor second-order model ($L = 230$ μH)}
-    \label{fig:cs_tf_cim_second_order_step}
+  \begin{minisvg}{2}{build/figs/dc_motor_second_order_step}
+    \caption{Step response of DC motor second-order model ($L = 230$ μH)}
+    \label{fig:cs_tf_dc_motor_second_order_step}
   \end{minisvg}
   \hfill
-  \begin{minisvg}{2}{build/figs/cim_first_order_step}
-    \caption{Step response of CIM motor first-order model ($L = 0$ μH)}
-    \label{fig:cs_tf_cim_first_order_step}
+  \begin{minisvg}{2}{build/figs/dc_motor_first_order_step}
+    \caption{Step response of DC motor first-order model ($L = 0$ μH)}
+    \label{fig:cs_tf_dc_motor_first_order_step}
   \end{minisvg}
 \end{bookfigure}
 
