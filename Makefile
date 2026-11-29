@@ -14,12 +14,12 @@ PRINTER_IMGS := $(addprefix build/controls-engineering-in-frc-printer/,$(wildcar
 SNIPPETS := $(wildcard snippets/*)
 
 ifeq ($(OS),Windows_NT)
-	VENV_PYTHON := ./build/venv/Scripts/python
-	VENV_PIP := ./build/venv/Scripts/pip
+	VENV_BIN := ./build/venv/Scripts
 else
-	VENV_PYTHON := ./build/venv/bin/python
-	VENV_PIP := ./build/venv/bin/pip
+	VENV_BIN := ./build/venv/bin
 endif
+VENV_PYTHON := $(VENV_BIN)/python
+VENV_PIP := $(VENV_BIN)/pip
 
 .PHONY: all
 all: ebook
@@ -35,13 +35,13 @@ figures: $(PY_STAMP)
 
 $(NAME)-ebook.pdf: $(TEX) $(NAME)-ebook.tex $(PY_STAMP) $(BIB) $(EBOOK_IMGS) \
 		$(SNIPPETS) build/commit-date.tex \
-		build/commit-year.tex build/commit-hash.tex
-	latexmk -interaction=nonstopmode -xelatex -shell-escape $(NAME)-ebook
+		build/commit-year.tex build/commit-hash.tex build/venv.stamp
+	PATH="$(abspath $(VENV_BIN)):$$PATH" latexmk -interaction=nonstopmode -xelatex -shell-escape $(NAME)-ebook
 
 $(NAME)-printer.pdf: $(TEX) $(NAME)-printer.tex $(PY_STAMP) $(BIB) \
 		$(PRINTER_IMGS) $(SNIPPETS) build/commit-date.tex \
-		build/commit-year.tex build/commit-hash.tex
-	latexmk -interaction=nonstopmode -xelatex -shell-escape $(NAME)-printer
+		build/commit-year.tex build/commit-hash.tex build/venv.stamp
+	PATH="$(abspath $(VENV_BIN)):$$PATH" latexmk -interaction=nonstopmode -xelatex -shell-escape $(NAME)-printer
 
 $(EBOOK_IMGS): build/controls-engineering-in-frc-ebook/%.jpg: %.jpg
 	@mkdir -p $(@D)
