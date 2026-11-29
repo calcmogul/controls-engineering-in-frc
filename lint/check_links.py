@@ -73,7 +73,7 @@ def main():
         for f in Path(".").rglob("*")
         if (f.suffix in [".tex", ".bib"])
         and f.name != "commit-hash.tex"
-        and not f.is_relative_to("./build/venv")
+        and not f.is_relative_to(".venv")
     ]
 
     cmd_rgx = re.compile(r"\\(url|href){(?P<url>[^}]+)}")

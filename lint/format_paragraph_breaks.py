@@ -17,7 +17,7 @@ def main():
     files: list[Path] = [
         f
         for f in Path(".").rglob("*")
-        if f.suffix == ".tex" and not f.is_relative_to("./build/venv")
+        if f.suffix == ".tex" and not f.is_relative_to(".venv")
     ]
 
     for f in files:

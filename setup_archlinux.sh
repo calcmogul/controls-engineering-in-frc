@@ -7,7 +7,7 @@
 #   * imagemagick (to compress JPEGs)
 #   * inkscape (to convert SVGs to PDFs)
 #   * make (to run the makefile)
-#   * python >= 3.6 (for generating plots)
+#   * python (for CI scripts)
 #   * texlive-bibtexextra (for LaTeX package biblatex)
 #   * texlive-bin (for xelatex)
 #   * texlive-binextra (for latexmk)
@@ -17,6 +17,7 @@
 #   * texlive-latexrecommended (for LaTeX packages amsmath, graphicx, etc.)
 #   * texlive-plaingeneric (for plain (La)TeX packages)
 #   * texlive-xetex (for XeTeX)
+#   * uv (for the book's Python virtual environment)
 sudo pacman -Sy --needed --noconfirm \
   biber \
   clang \
@@ -33,4 +34,5 @@ sudo pacman -Sy --needed --noconfirm \
   texlive-latexextra \
   texlive-latexrecommended \
   texlive-plaingeneric \
-  texlive-xetex
+  texlive-xetex \
+  uv

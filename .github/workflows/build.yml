@@ -54,6 +54,8 @@ jobs:
   #     with:
   #       python-version: '3.14'
 
+  #   - uses: astral-sh/setup-uv@v10
+
   #   - name: Install system dependencies
   #     run: ./setup_ubuntu.sh
 

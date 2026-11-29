@@ -57,22 +57,12 @@ viewing.
 
 Example Python scripts can be obtained from frccontrol's Git repository at
 https://github.com/calcmogul/frccontrol/tree/main/examples. Furthermore, all
-scripts in the [code](code) directory are runnable by the user. They require
-Python 3.12+ and frccontrol. frccontrol can be installed with the following
-command.
+Python scripts in this Git repository are runnable by the user via
+[uv](https://docs.astral.sh/uv/), which installs their dependencies
+automatically.
 
 ```
-pip install --user frccontrol
-```
-
-Some also use bookutil, a Python package containing common utilities for this
-book. That can be installed by running `pip install --user -e bookutil` from the
-root of this Git repository.
-
-The scripts can be run as follows:
-
-```
-./elevator.py
+uv run ./elevator.py
 ```
 
 Some Linux platforms use tk as a backend for matplotlib, so that may need to be

@@ -14,7 +14,9 @@ def main():
     for f in [
         f
         for f in Path(".").rglob("*")
-        if f.suffix in [".tex", ".bib"] and not f.is_relative_to("./build")
+        if f.suffix in [".tex", ".bib"]
+        and not f.is_relative_to("./build")
+        and not f.is_relative_to(".venv")
     ]:
         if "_" in f.name:
             print(f"error: filename '{f}' should not include underscores")
@@ -23,7 +25,9 @@ def main():
     for f in [
         f
         for f in Path(".").rglob("*")
-        if f.suffix == ".py" and not f.is_relative_to("./build")
+        if f.suffix == ".py"
+        and not f.is_relative_to("./build")
+        and not f.is_relative_to(".venv")
     ]:
         if "-" in f.name:
             print(f"error: filename '{f}' should not include hyphens")

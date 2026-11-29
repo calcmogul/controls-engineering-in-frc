@@ -1,0 +1,20 @@
+[project]
+name = "controls-engineering-in-frc"
+description = "Python environment for building Controls Engineering in FRC"
+license = "BSD-3-Clause"
+version = "0.0.1"
+requires-python = ">=3.12"
+dependencies = [
+  "bookutil",
+  "frccontrol",
+  "qrcode",
+  "requests",
+  "ruff",
+  "sleipnirgroup-jormungandr",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+bookutil = { path = "bookutil", editable = true }

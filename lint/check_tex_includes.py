@@ -86,7 +86,7 @@ def check(root: Path, other_root_names: list[str]):
         f
         for f in Path(".").rglob("*")
         if f.suffix == ".tex"
-        and not f.is_relative_to("./build/venv")
+        and not f.is_relative_to(".venv")
         and f.name not in other_root_names
     ]
     nodes: dict[Path, Node] = {f: Node(f) for f in files}

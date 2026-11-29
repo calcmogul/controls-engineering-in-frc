@@ -6,12 +6,14 @@
 #  * git (for commit metadata on the copyright page)
 #  * imagemagick (to compress JPEGs)
 #  * inkscape (to convert SVGs to PDFs)
+#  * uv (for the book's Python virtual environment)
 brew install \
   basictex \
   clang-format \
   git \
   imagemagick \
-  inkscape
+  inkscape \
+  uv
 
 # tlmgr packages
 #  * biber (for generating bibliography)
