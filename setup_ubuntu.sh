@@ -9,10 +9,7 @@
 #   * inkscape (to convert SVGs to PDFs)
 #   * latexmk
 #   * python3 >= 3.6 (for generating plots)
-#   * python3-pip (for installing required Python packages)
-#   * python3-requests (for .tex HTTP link checker)
-#   * python3-setuptools (for dependencies of setup.py)
-#   * python3-wheel (for "setup.py bdist_wheel")
+#   * python3-venv (for creating the book's Python virtual environment)
 #   * texlive-base (for latexmk)
 #   * texlive-bibtex-extra (for additional BibTeX styles and bibliography
 #     databases)
@@ -29,10 +26,7 @@ sudo apt-get install -y \
   inkscape \
   latexmk \
   python3 \
-  python3-pip \
-  python3-requests \
-  python3-setuptools \
-  python3-wheel \
+  python3-venv \
   texlive-base \
   texlive-bibtex-extra \
   texlive-latex-extra \
@@ -45,10 +39,3 @@ pushd imei
 chmod +x imei.sh
 sudo ./imei.sh
 popd
-
-# The Ubuntu 24.04 packages are too old
-# Python packages
-#   * pillow (required by qrcode, but not preinstalled)
-#   * qrcode (for QR codes)
-#   * ruff (for Python linting)
-pip install --user --break-system-packages pillow qrcode ruff==0.15.18

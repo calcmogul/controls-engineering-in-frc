@@ -61,10 +61,3 @@ sudo /Library/TeX/texbin/tlmgr install \
   was \
   xfor \
   zref
-
-# Python packages
-#  * pillow (required by qrcode, but not preinstalled)
-#  * qrcode (for QR codes)
-#  * requests (for .tex HTTP link checker)
-#  * ruff (for Python linting)
-pip install --user --break-system-packages pillow qrcode requests ruff==0.15.18 wheel
