@@ -25,12 +25,11 @@ jobs:
       run: |
         sudo pacman -Syu --noconfirm
         ./setup_archlinux.sh
+        # Add perl modules (biber) to PATH
+        echo /usr/bin/vendor_perl >> $GITHUB_PATH
 
     - name: Generate PDF
-      run: |
-        # Add perl modules (biber) to PATH
-        source /etc/profile
-        make -j$(nproc) ebook
+      run: make -j$(nproc) ebook
 
     - uses: actions/upload-artifact@v7
       with:
@@ -106,12 +105,12 @@ jobs:
       run: git switch -c pr
 
     - name: Install system dependencies
-      run: ./setup_macos.sh
+      run: |
+        ./setup_macos.sh
+        echo /Library/TeX/texbin >> $GITHUB_PATH
 
     - name: Generate PDF
-      run: |
-        eval `/usr/libexec/path_helper`
-        make -j4 ebook
+      run: make -j4 ebook
 
     - uses: actions/upload-artifact@v7
       with:
