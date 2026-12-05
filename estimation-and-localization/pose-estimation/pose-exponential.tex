@@ -16,8 +16,8 @@ satisfied: closure, associativity, identity, and invertibility.
 \textit{Associativity} means that within an expression containing two or more
 occurrences in a row of the same associative operator, the order in which the
 operations are performed does not matter as long as the sequence of the operands
-is not changed. In other words, different groupings of the operations produces
-the same result.
+is not changed. In other words, different operation groupings produce the same
+result.
 
 \textit{Identity}, or an identity element, is a special type of element of a set
 with respect to a binary operation on that set, which leaves any element of the
@@ -35,7 +35,7 @@ To develop what a pose is in group theory, we need to define a few key groups.
 SO(2) is the special orthogonal group in dimension 2. They represent a 2D
 rotation.
 
-SE(2) is the special euclidean group in dimension 2. They represent a 2D
+SE(2) is the special Euclidean group in dimension 2. They represent a 2D
 rotation and a 2D translation, which we call a 2D pose. In other words, pose is
 an element of SE(2).
 
@@ -326,8 +326,8 @@ these with Taylor series expansions.
     \end{bmatrix}}
   \end{align}
 
-  where $G$ denotes global coordinate frame and $R$ denotes robot's coordinate
-  frame.
+  where $G$ denotes the global coordinate frame and $R$ denotes the robot's
+  coordinate frame.
 
   For sufficiently small $\Delta\theta$:
   \begin{align}
@@ -389,7 +389,7 @@ accuracy.
 \subsection{Lie groups}
 
 While we avoided the topic in our explanation, pose is what's known as a Lie
-group (a group that is also a differentiable manifold). There's a lot of
+group (a group that is also a differentiable manifold). There are a lot of
 mathematical and controls results  developed around Lie groups, so we're
 mentioning the connection here in case you want to search the Internet for more
 information.

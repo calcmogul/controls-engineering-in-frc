@@ -41,8 +41,8 @@ the controller gain $k_p$ we pick in the control law $u_k = k_p(r_k - x_k)$ is
 stable, the error $r_k - x_k$ and the input $u_k$ will both go to zero and give
 us a finite cost. $Q$ and $R$ let us decide how much the error and input
 contribute to the cost (we will require that $Q \geq 0$ and $R > 0$ for reasons
-that will be clear shortly\footnote{Lets consider the boundary conditions on the
-weights $Q$ and $R$. If we set $Q$ to zero, error doesn't contribute to the
+that will be clear shortly\footnote{Let's consider the boundary conditions on
+the weights $Q$ and $R$. If we set $Q$ to zero, error doesn't contribute to the
 cost, so the optimal solution is to not move. This minimizes the sum of the
 inputs over time. If we let $R$ be zero, the input doesn't contribute to the
 cost, so infinite inputs are allowed as they minimize the sum of the errors over
@@ -167,7 +167,7 @@ $\mat{u}_{max}$ is the vector of acceptable control efforts, and $\rho$ is a
 weighting factor that adjusts the balance between state excursion and control
 effort penalty. Small values of $\rho$ penalize \gls{control effort} while large
 values of $\rho$ penalize \gls{state} excursions. Large values would be chosen
-in applications like fighter jets where performance is necessary. Spacecrafts
+in applications like fighter jets where performance is necessary. Spacecraft
 would use small values to conserve their limited fuel supply.
 
 \subsection{Pole placement vs LQR}

@@ -3,22 +3,22 @@
 
 The Kalman filter uses the data up to the current time to produce an optimal
 estimate of the system \gls{state}. If data beyond the current time is
-available, it can be ran through a Kalman smoother to produce a better estimate.
-This is done by recording measurements, then applying the smoother to it
+available, it can be run through a Kalman smoother to produce a better estimate.
+This is done by recording measurements, then applying the smoother to them
 offline.
 
 The Kalman smoother does a forward pass on the available data, then a backward
 pass through the system dynamics so it takes into account the data before and
 after the current time. This produces \gls{state} variances that are lower than
-that of a Kalman filter.
+those of a Kalman filter.
 
 \subsection{Predict and update equations}
 
 One first does a forward pass with the typical Kalman filter equations and
 stores the results. Then one can use the Rauch-Tung-Striebel (RTS) algorithm to
 do the backward pass. Theorem \ref{thm:kalman_smoother} shows the predict and
-and update steps for the forward and backward passes for a Kalman smoother at
-the $k^{th}$ timestep.
+update steps for the forward and backward passes for a Kalman smoother at the
+$k^{th}$ timestep.
 
 See section 3 of
 \url{https://users.aalto.fi/~ssarkka/course_k2011/pdf/handout7.pdf} for a

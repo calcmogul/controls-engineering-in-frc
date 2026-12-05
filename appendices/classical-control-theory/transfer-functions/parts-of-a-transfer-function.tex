@@ -69,7 +69,7 @@ it takes a finite amount of time to move the wrong direction, then change
 directions.
 
 One example of this type of \gls{system} is bicycle steering. Try riding a
-bicycle without holding the handle bars, then poke the right handle; the bicycle
+bicycle without holding the handlebars, then poke the right handle; the bicycle
 turns right. Furthermore, if one is holding the handlebars and wants to turn
 left, rotating the handlebars counterclockwise will make the bicycle fall toward
 the right. The rider has to lean into the turn and overpower the nonminimum
@@ -93,10 +93,9 @@ done by placing transfer functions in series), we can eliminate undesired
 first, there are major caveats. Most of these are due to \gls{model} uncertainty
 resulting in poles which aren't in the locations the controls designer expected.
 
-Notch filters are typically used to dampen a specific range of frequencies in
-the \gls{system response}. If its band is made too narrow, it can still leave the
-undesirable dynamics, but now you can no longer measure them in the response.
-They are still happening, but they are what's called \textit{unobservable}.
+A Notch filter dampens a specific range of frequencies in the
+\gls{system response}. If their band is made too narrow, it can still leave the
+undesirable dynamics but make them \textit{unobservable}.
 
 Never pole-zero cancel unstable or nonminimum phase dynamics. If the \gls{model}
 doesn't quite reflect reality, an attempted pole cancellation by placing a

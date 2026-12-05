@@ -1,7 +1,7 @@
 \section{Latency compensation}
 \index{controller design!linear-quadratic regulator!latency compensation}
 
-Linear-Quadratic regulator controller gains tend to be aggressive. If sensor
+Linear-quadratic regulator controller gains tend to be aggressive. If sensor
 measurements are delayed too long, the LQR may be unstable (see figure
 \ref{fig:elevator_time_delay_no_comp}). However, we can compensate for the delay
 if we know the control law applied at future timesteps
@@ -219,7 +219,7 @@ gets worse as $L \bmod T$ approaches $\frac{T}{2}$.
 There are two common sources of measurement delay: filter delay, and
 communication delay (e.g., sensor data sent periodically over a network). The
 delay introduced by a finite-impulse response (FIR) filter is the weighted
-average of its sample's delays, where the weights are the magnitudes of the FIR
+average of its samples' delays, where the weights are the magnitudes of the FIR
 filter's weights.
 
 Theorem \ref{thm:moving_average_filter_delay} shows the delay introduced by a

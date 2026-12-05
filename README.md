@@ -3,9 +3,10 @@
 When I was a high school student on FIRST Robotics Competition (FRC) team 3512,
 I had to learn control theory from scattered internet sources that either
 weren't rigorous enough or assumed too much prior knowledge. After I took
-graduate-level control theory courses from University of California, Santa Cruz
-for my bachelor's degree, I realized that the concepts weren't difficult when
-presented well, but the information wasn't broadly accessible outside academia.
+graduate-level control theory courses from the University of California, Santa
+Cruz for my bachelor's degree, I realized that the concepts weren't difficult
+when presented well, but the information wasn't broadly accessible outside
+academia.
 
 I wanted to fix the information disparity so more people could appreciate the
 beauty and elegance I saw in control theory. This book streamlines the learning
